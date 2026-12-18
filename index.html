@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050710">
+<meta name="description" content="PipsForever AI Trading Lab — XAUUSD y Nasdaq 100 con Vantage MT5">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="pro.css">
+<link rel="stylesheet" href="journal.css">
+<script defer src="app.js"></script>
+<script type="module" src="pro.js"></script>
+<script type="module" src="journal.js"></script>
+<title>PipsForever · AI Trading Lab</title></head>
+<body>
+<div id="auth" class="auth hidden">
+<div class="authbox">
+<div class="eyebrow">PIPSFOREVER · PERFIL LOCAL</div>
+
+<h2>Tu alias</h2>
+<p>Solo se guarda en este navegador. No introduzcas tu contraseña de MT5.</p>
+
+<label class="field">Alias<input id="alias" placeholder="Tu alias" maxlength="32"></label>
+
+<button class="primary" id="enter">Volver al panel</button></div></div>
+<div class="shell">
+<dialog id="siteMenu" aria-label="Menú lateral">
+  <div class="panelhead"><div class="brand"><div class="logo">P</div><div><b>PIPSFOREVER</b><small>AI TRADING LAB</small></div></div>
+  <button class="menu-icon" id="closeMenu" aria-label="Cerrar menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+  <nav aria-label="Secciones de la aplicación"></nav>
+</dialog>
+<header class="top">
+  <button class="menu-icon" id="openMenu" aria-label="Abrir menú lateral" aria-controls="siteMenu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h12"/></svg></button>
+  <div class="brand"><div class="logo">P</div><div><b>PIPSFOREVER</b><small>AI TRADING LAB</small></div></div>
+  <nav class="nav" aria-label="Principal">
+    <button data-view="home"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="10" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="3" y="17" width="7" height="4" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/></svg>Dashboard</button>
+    <button class="active" data-view="dashboard" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14m7-16v14m7-8v13M3 9h4v6H3zM10 6h4v6h-4zM17 12h4v6h-4z"/></svg>Gráficos MT5</button>
+    <button data-view="tradingview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v16h18M6 14l5-5 4 3 6-7m-6 0h6v6"/></svg>TradingView</button>
+    <button data-view="pro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v8m8-15v11m8-14v9M2 9l5-5 5 2 9-5"/><rect x="2" y="14" width="4" height="4" rx=".7"/><rect x="10" y="9" width="4" height="5" rx=".7"/><rect x="18" y="5" width="4" height="4" rx=".7"/></svg>PipsForever PRO</button>
+    <button data-view="journal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h15v18H5zM3 7h4M3 12h4M3 17h4M10 8h6M10 12h6M10 16h4"/></svg>Trading Journal</button>
+    <button data-view="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>Ajustes</button>
+  </nav>
+  <div class="topright">
+    <span class="readonly"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Solo lectura</span>
+    <span class="pill" id="connection" role="status">● CONECTANDO MT5</span>
+    <span class="pill external">Vista externa</span>
+    <span class="pill pro-badge">Modo educativo</span>
+    <button class="user" id="avatar" aria-label="Cambiar alias">P</button>
+  </div>
+</header>
+<main class="main">
+<h1 id="pageTitle" class="sr-only">Panel de mercado</h1>
+<section id="home" class="full">
+  <div class="j-head"><div><h2>Dashboard</h2><p>Vantage · M5 · Precios de MT5</p></div><button class="secondary" data-go="history">Historial de análisis</button></div>
+  <div class="j-homegrid">
+    <article class="j-card" data-market="XAUUSD"><div class="j-line"><h3>XAUUSD</h3><button data-go="gold">Ver gráfico →</button></div><b class="j-quote">—</b><p>Consultando MT5…</p><small></small></article>
+    <article class="j-card" data-market="NAS100ft.r"><div class="j-line"><h3>Nasdaq 100</h3><button data-go="nasdaq">Ver gráfico →</button></div><b class="j-quote">—</b><p>Consultando MT5…</p><small></small></article>
+  </div>
+  <section class="j-card"><h3>Herramientas</h3><p class="muted">Revisa tus cierres, consulta el gráfico o repasa tu metodología.</p>
+    <div class="j-shortcuts"><button data-go="journal">Trading Journal</button><button data-go="chat">AI Copilot · Local</button><button data-go="risk">Risk Manager</button><button data-go="pro">PipsForever PRO</button><button data-go="method">Academia</button></div>
+  </section>
+</section>
+<section id="journal" class="full" aria-label="Trading Journal"></section>
+<section id="dashboard" class="full active">
+<div class="cards panel">
+<div class="card selector">
+<div class="markets" role="group" aria-label="Instrumento">
+<button type="button" data-symbol="XAUUSD" aria-pressed="true">XAUUSD</button>
+<button type="button" data-symbol="NAS100ft.r" aria-pressed="false">Nasdaq 100</button>
+</div>
+<div class="sub" id="source">Vantage · MT5</div></div>
+<div class="card">
+<div class="label">Bid · Venta</div>
+<div class="value green" id="bid">—</div>
+<div class="sub" id="tick">Esperando cotización</div></div>
+
+<div class="card">
+<div class="label">Ask · Compra</div>
+<div class="value red" id="ask">—</div>
+<div class="sub" id="spread">Diferencial en USD</div></div>
+
+<div class="card">
+<div class="label" id="trendLabel">Sesgo técnico · M5</div>
+<div class="value" id="trend">—</div>
+<div class="sub" id="frameStatus">EMA 21 / 50</div></div>
+<div class="card momentum">
+  <div class="label">RSI (14)</div>
+  <div id="rsiCurrent" class="value">—</div>
+  <div class="sub" id="currentZone"></div>
+  <div class="gauge" aria-hidden="true"><span id="rsiMarker" class="hidden"></span></div>
+</div>
+</div>
+<div class="workspace" id="workspace">
+<div class="panel chart-panel" id="chartPanel">
+<div class="chart-toolbar">
+  <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v4m0 7v3M12 2v3m0 8v3m7-8v4m0 6v4"/><rect x="3" y="9" width="4" height="7" rx="1"/><rect x="10" y="5" width="4" height="8" rx="1"/><rect x="17" y="12" width="4" height="6" rx="1"/></svg><span id="chartTitle">XAUUSD</span></h2>
+  <div class="legend"><span>EMA 21</span><span>EMA 50</span><span title="Soporte y resistencia">S / R</span></div>
+  <div class="tabs" id="timeframes" role="group" aria-label="Temporalidad">
+    <button data-tf="H4">H4</button>
+    <button data-tf="H1">H1</button>
+    <button data-tf="M15">M15</button>
+    <button data-tf="M5" class="active">M5</button>
+    <button data-tf="M1">M1</button>
+  </div>
+</div>
+<div class="flow-tools hidden" id="flowTools">
+    <strong id="flowName">Flujo del Nasdaq 100</strong>
+    <div class="flow-metrics" id="flowMetrics"></div>
+    <div class="flow-inputs">
+      <label for="sensitivity">Puntos</label>
+      <select id="sensitivity" aria-label="Sensibilidad de los puntos">
+        <option value="0.8">Frecuentes</option>
+        <option selected value="0.9">Destacados</option>
+        <option value="0.95">Extremos</option>
+        <option value="off">Ocultos</option>
+      </select>
+    </div>
+  <div id="flowNotice" class="flow-note"></div>
+</div>
+<div class="chartwrap">
+<canvas id="chart" aria-label="Velas de XAUUSD en MetaTrader 5"></canvas>
+<div id="rsiPanel" class="hidden" role="group" aria-label="Índice de fuerza relativa">
+  <span class="rsi-key">RSI (14)</span>
+  <strong id="rsiValue">—</strong>
+  <span id="rsiZone"></span>
+  <span id="rsiStamp"></span>
+</div>
+
+<div id="feedMessage" class="feed-message">
+<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M10 15v6m0 12v6M24 5v9m0 12v7M38 10v10m0 9v9"/><rect x="6" y="21" width="8" height="12" rx="1"/><rect x="20" y="14" width="8" height="12" rx="1"/><rect x="34" y="20" width="8" height="9" rx="1"/></svg>
+<strong id="feedTitle">Conectando con MT5</strong>
+<p id="feedReason">Esperando cotizaciones de Vantage.</p>
+
+<button class="secondary" id="retry">Reintentar</button></div></div>
+
+<div class="chart-footer">
+  <span id="ohlc">OHLC —</span>
+  <span class="chartnote">Hora de MT5 · La última vela puede cambiar</span>
+</div>
+</div>
+<div class="tools panel" role="group" aria-label="Vistas del panel">
+  <button data-tool="chartPanel" class="mobile" aria-controls="chartPanel">Gráfico</button>
+  <button data-tool="analysisPanel" aria-controls="analysisPanel">Análisis</button>
+  <button data-tool="chatPanel" aria-controls="chatPanel">Copiloto</button>
+  <button data-tool="riskPanel" aria-controls="riskPanel">Riesgo</button>
+</div>
+<section id="analysisPanel" class="panel tool-panel">
+  <div class="panelhead"><h2>Estructura del mercado</h2><span class="tag" id="structureTF">M5</span></div>
+  <div id="structure"></div>
+  <div id="patterns" class="signal"></div>
+  <section class="overview" aria-label="Resumen de temporalidades">
+    <div class="table-row table-head"><span>Periodo</span><span>Sesgo EMA</span><span>RSI (14)</span></div>
+    <div id="summaryRows"></div>
+  </section>
+  <button class="secondary wide" id="saveAnalysis" disabled>Guardar análisis</button>
+</section>
+<section id="chatPanel" class="panel tool-panel hidden">
+  <div class="panelhead"><h2>✧ Copiloto PipsForever</h2><span class="status">Motor local</span></div>
+  <div class="notice">Usa reglas locales y velas de MT5. No envía órdenes.</div>
+  <div class="chatlog" id="chatlog" role="log" aria-label="Conversación"></div>
+  <form class="composer" id="chatForm"><input id="chatInput" autocomplete="off" aria-label="Pregunta al copiloto" placeholder="Analiza M5…" required>
+  <button class="primary" type="submit">Enviar</button></form>
+</section>
+<section id="riskPanel" class="panel tool-panel hidden">
+<div class="panelhead"><h2>Calculadora de riesgo</h2><span class="muted" id="riskSymbol">XAUUSD CFD</span></div>
+<div class="formgrid">
+<label class="field">Capital ($)<input type="number" id="capital" placeholder="—" required min="1" step="any"></label>
+<label class="field">Riesgo (%)<input type="number" id="risk" placeholder="—" required min="0.01" max="100" step="any"></label>
+<label class="field">Entrada<input type="number" id="entry" placeholder="—" required step="any"></label>
+<label class="field">Stop loss<input type="number" id="stop" placeholder="—" required step="any"></label>
+<label class="field">USD por 1.00 de precio / lote<input type="number" id="contract" placeholder="—" required min="0.0001" step="any"></label>
+<label class="field">Lote mínimo / paso<input type="number" id="lotstep" placeholder="—" required min="0.0001" step="any"></label></div>
+<button class="secondary wide" id="calc">Calcular tamaño</button>
+<div class="result" id="riskResult" role="status">Define tus parámetros y pulsa Calcular tamaño.</div>
+<p class="small">Confirma el tamaño de contrato en MT5. El cálculo excluye diferencial, comisiones y deslizamiento.</p>
+</section>
+</div>
+</section>
+<section id="pro" class="full" aria-label="PipsForever PRO">
+  <nav id="proNav" aria-label="PipsForever PRO"></nav>
+  <div id="proBody"></div>
+  <footer class="pf-disclaimer">
+    <p>Uso educativo y analítico. El Order Flow y el Cumulative Delta son estimaciones. El PF Score mide confluencias técnicas y no expresa probabilidades de éxito. Los Order Blocks no demuestran la existencia de órdenes institucionales. Ninguna herramienta garantiza rentabilidad.</p>
+    <span>© 2026 PipsForever AI Trading Lab — BrayamPips.</span>
+  </footer>
+</section>
+<section id="tradingview" class="full">
+  <div class="tv-bar">
+    <div class="markets" role="group" aria-label="Instrumento en TradingView">
+      <button data-tv="XAUUSD">XAUUSD</button>
+      <button data-tv="NAS100ft.r">Nasdaq 100</button>
+    </div>
+    <p>Datos de TradingView · Hora de Madrid · Vista independiente de MT5</p>
+    <button class="secondary" id="tvReload">Recargar</button>
+  </div>
+  <div id="tvChart"><p id="tvMessage" role="status"></p></div>
+</section>
+<section id="history" class="full">
+<div class="panel">
+<div class="panelhead">
+<h2>Historial de análisis guardados</h2>
+<button class="secondary" id="clearHistory">Borrar historial local</button></div>
+<p class="muted">Los registros se almacenan únicamente en este navegador. No hay sincronización entre dispositivos.</p>
+<div class="history" id="historyItems"></div></div>
+</section>
+<section id="method" class="full">
+<div class="panel guide">
+<h2>Academia · Metodología y controles</h2>
+<div class="j-shortcuts"><button data-go="guide">Guía visual PRO</button><button data-go="phases">Método H4 → M15 → M1</button><button data-go="history">Historial de análisis</button></div>
+<p>Usa la rueda para acercar, arrastra para desplazarte y haz doble clic para volver a las velas más recientes. En Análisis, pulsa una fila para cambiar la temporalidad del gráfico. La última vela puede cambiar.</p>
+<details name="help" open><summary>Lectura del gráfico</summary>
+<p>El amarillo representa la EMA 21 y el azul la EMA 50. Las líneas discontinuas marcan el soporte y la resistencia de las últimas 20 velas. La hora es la de MT5. La plataforma es de solo lectura y no envía órdenes.</p>
+</details>
+<details name="help"><summary>RSI de 14 periodos</summary>
+<p>La línea violeta mide la fuerza relativa de las subidas y bajadas de los cierres de MT5 con el suavizado de Wilder. Se calcula por instrumento y temporalidad. La zona de sobrecompra empieza en 70 y la de sobreventa llega hasta 30. La línea central marca 50.</p>
+<p>La tarjeta superior muestra la última lectura. Mueve el cursor por el gráfico para consultar otra vela. Las primeras 14 velas del historial no tienen RSI y la lectura de la vela abierta puede cambiar.</p>
+</details>
+<details name="help" id="nasMethod" class="hidden"><summary>Nasdaq 100 · NAS100ft.r</summary>
+<p>El delta de volumen resta las ventas agresivas de las compras agresivas de cada vela. Solo se muestra si MT5 identifica el lado y el volumen de las ejecuciones en la muestra del bróker. No representa el volumen total del mercado.</p>
+<p>Si faltan esos datos, la presión por ticks cuenta las subidas menos las bajadas del precio medio entre bid y ask. Cada movimiento cuenta una vez, independientemente de su magnitud. Esta medida no identifica operaciones, contratos ni participantes.</p>
+<p>El histograma sobre el RSI muestra el saldo de cada vela. El punto verde señala un saldo positivo inusual y el rojo uno negativo. Se compara el valor absoluto con hasta 40 velas anteriores. Los modos frecuentes, destacados y extremos usan los percentiles 80, 90 y 95. Se requieren al menos 8 velas anteriores con datos. Un punto en la vela abierta puede cambiar o desaparecer.</p>
+<p>El historial de ticks se carga por tramos hasta cubrir las últimas 48 horas de reloj de MT5. Las velas sin cobertura no llevan barras ni puntos. Pasa el cursor por cada vela para consultar sus cifras.</p>
+</details>
+<details name="help"><summary>TradingView</summary>
+<p>La vista externa usa los gráficos de Vantage publicados en TradingView, con el RSI y la hora de Madrid. La primera vez se abre en el instrumento y periodo del panel. Usa los controles de TradingView para cambiar el intervalo, añadir indicadores o dibujar.</p>
+<p>Puedes alternar entre el panel y los gráficos sin perder la vista. Recargar reinicia el gráfico seleccionado. Los precios pueden diferir de MT5. La vista externa no comparte tu cuenta ni se usa para los análisis locales.</p>
+</details>
+<details name="help"><summary>Fuentes BrayamPips</summary>
+<p><b>Manual 1:</b> soportes, resistencias y reacción del precio. <b>Manual 2:</b> retrocesos de Fibonacci y confluencias. <b>Manual 3:</b> medias móviles como filtros de tendencia. <b>Manual 5:</b> RSI, MACD, bandas de Bollinger y estocástico como información complementaria.</p>
+<p><b>Observación editorial:</b> los archivos proporcionados como Manual 3 y Manual 4 parecen contener el mismo contenido introductorio sobre medias móviles. Conviene revisar esa duplicidad antes de publicar una base educativa comercial.</p>
+</details>
+<details name="help"><summary>Qué calcula esta V1</summary>
+<p>EMA 21/50, máximos y mínimos de una ventana reciente, sesgo de tendencia y proximidad a zonas. Los patrones complejos (FVG, BOS, CHoCH y barridos) requieren reglas validadas y aún no se presentan como confirmados.</p>
+</details>
+<details name="help"><summary>Antes del lanzamiento público</summary>
+<p>Autenticación real, aislamiento de datos por usuario, base de datos, licencia de datos de mercado, controles de seguridad, auditoría y revisión legal/regulatoria.</p>
+</details></div>
+</section>
+<section id="settings" class="full">
+<div class="panel guide">
+<h2>Ajustes · <span id="who">Perfil local</span></h2>
+<p>PipsForever AI Trading Lab · V1.4 privada · <span id="sideSymbol">XAUUSD</span></p>
+<h3>MetaTrader 5 · Solo lectura</h3>
+
+<p id="connectionDetail">Buscando la sesión de Vantage.</p>
+<div id="frameDetail"></div>
+<p id="tickDiagnostics" class="hidden"></p>
+
+<p>Se comprueban las cinco temporalidades cada dos segundos. El punto verde identifica las series disponibles. El modo en directo requiere observar un nuevo tick. Sin conexión al terminal se retiran los precios y las velas.</p>
+
+<p>Esta aplicación no pide contraseñas ni modifica la cuenta. Usa la sesión ya abierta de VantageMarkets-Live 6 y los símbolos XAUUSD y NAS100ft.r. El alias, el chat y el historial se almacenan en este navegador.</p>
+
+<button class="secondary" id="refresh">Actualizar conexión</button> 
+<button class="secondary" id="logout">Cambiar alias</button></div>
+</section>
+</main></div>
+</body></html>

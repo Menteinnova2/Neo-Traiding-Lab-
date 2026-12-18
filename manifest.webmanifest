@@ -1,0 +1,18 @@
+{
+  "name": "PipsForever AI Trading Lab",
+  "short_name": "PipsForever",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#050710",
+  "theme_color": "#050710",
+  "description": "XAUUSD y Nasdaq 100 con Vantage y MetaTrader 5 · V1.3 de solo lectura",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

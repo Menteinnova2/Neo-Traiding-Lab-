@@ -1,0 +1,45 @@
+PipsForever AI Trading Lab V1.4 · Windows
+
+1. Deja abierto el terminal MetaTrader 5 con tu sesión VantageMarkets-Live 6.
+   Comprueba que XAUUSD y NAS100ft.r estén en Observación del mercado.
+2. Haz doble clic en Iniciar_PipsForever.bat desde esta carpeta.
+   El iniciador abre el navegador y muestra la dirección en su ventana.
+   La dirección habitual es http://127.0.0.1:8765/
+3. Mantén abiertas las dos ventanas. En Ajustes puedes comprobar el último
+   tick y cuántas velas se han leído en H4, H1, M15, M5 y M1.
+4. Para detener el servidor, pulsa Ctrl+C en su ventana. MT5 seguirá abierto.
+
+No abras index.html directamente. Si el puerto está ocupado, utiliza el enlace
+que se abre automáticamente. Si no hay datos, consulta el mensaje del gráfico.
+Ejecuta MT5 y el iniciador con el mismo usuario y nivel de permisos.
+No hace falta activar el trading algorítmico ni introducir credenciales.
+
+PipsForever solo lee cotizaciones e historial. Un punto verde junto a cada
+temporalidad indica que hay velas válidas. El indicador MT5 EN DIRECTO
+requiere que el tiempo del tick avance. Un tick detenido puede indicar
+mercado cerrado o falta de actualizaciones. No se generan datos ficticios.
+
+
+Nasdaq 100
+Elige Nasdaq 100 en la cabecera. Los puntos y el histograma solo aparecen
+en este instrumento. Ajustes muestra el alcance de los ticks disponibles.
+Si MT5 no aporta ejecuciones con volumen y dirección, el indicador cambia a
+Presión por ticks. El verde señala un predominio de subidas y el rojo de
+bajadas del precio medio. No indican el número de contratos negociados.
+Elige Frecuentes, Destacados, Extremos u Ocultos para ajustar los puntos.
+
+Trading Journal
+Abre http://127.0.0.1:8765/#journal con el servidor en marcha.
+El diario consulta las operaciones cerradas de MT5 en modo de solo lectura.
+Pulsa una fila para revisar sus velas y guardar notas o una captura.
+Las revisiones se guardan en este navegador para esta dirección y puerto.
+El menú lateral conserva el historial independiente de análisis guardados.
+
+Gráficos MT5
+En Análisis puedes pulsar una fila para cambiar de temporalidad.
+Copiloto y Riesgo abren el chat local y la calculadora.
+
+TradingView
+Selecciona TradingView para ver XAUUSD o NAS100FT de Vantage con RSI.
+La vista requiere internet y muestra su propia fuente en hora de Madrid.
+El panel sigue usando MT5 en modo de solo lectura.
