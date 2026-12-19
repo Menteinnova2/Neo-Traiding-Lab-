@@ -354,3 +354,14 @@ body:has(#tradingview.active) .external{display:inline-block;color:var(--cyan);b
   #structure .metric b{font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+
+/* Phase 1 SaaS layout */
+.account-dashboard{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.account-dashboard .j-card{min-height:130px}
+.tv-intelligence{margin-top:10px;padding:14px}
+.tv-intel-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}
+.tv-intel-grid article{background:#0a1324;border:1px solid #263a57;border-radius:9px;padding:10px}
+.tv-intel-grid span{display:block;color:var(--muted);font-size:11px}
+.tv-intel-grid b{display:block;margin-top:5px;color:#eaf2ff}
+@media(max-width:720px){.tv-intel-grid{grid-template-columns:repeat(2,1fr)}}
