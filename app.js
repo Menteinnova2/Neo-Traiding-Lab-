@@ -655,7 +655,7 @@ for (const btn of tvButtons) btn.onclick = () => {
   if (tvSymbol !== btn.dataset.tv) openTradingView(btn.dataset.tv);
 };
 $('tvReload').onclick = () => openTradingView(tvSymbol, true);
-const pageTitles = {home:'Dashboard CFDs',crypto:'Criptomonedas',dashboard:'CFD Engine',journal:'Trading Journal',pro:'Neo Trading PRO', tradingview:'TradingView', history:'Historial de análisis',
+const pageTitles = {home:'Dashboard CFDs',strategy:'Strategy Lab',crypto:'Criptomonedas',dashboard:'CFD Engine',journal:'Trading Journal',pro:'Neo Trading PRO', tradingview:'TradingView', history:'Historial de análisis',
   method:'Academia', settings:'Configuración'};
 const nav = document.querySelectorAll('[data-view]');
 const menu = $('siteMenu');
@@ -665,7 +665,7 @@ menu.addEventListener('click', event => {
   if (event.target === menu && event.clientX > menu.getBoundingClientRect().right) menu.close();
 });
 const destinations = [
-  ['home'],['crypto'],['tradingview'],['pro'],
+  ['home'],['strategy'],['crypto'],['tradingview'],['pro'],
   ['radar','Smart Radar','M12 12 20 4M20 9a9 9 0 1 1-5-5M16 12a4 4 0 1 1-4-4','Próximamente'],
   ['chat','AI Copilot','m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3z','Local'],
   ['journal'],
@@ -804,3 +804,9 @@ if (location.hash === '#nasdaq') {
 }
 if(!cloud)setInterval(refresh,2000);
 else document.addEventListener('pf-sync',()=>{refreshHome();refresh();});
+
+const labRun=$('runBacktest');
+if(labRun)labRun.addEventListener('click',()=>{
+ const status=$('labStatus');status.textContent='Histórico requerido';
+ const box=document.querySelector('.lab-placeholder');box.innerHTML='<span>!</span><strong>No se ejecutó ningún backtest</strong><small>Conecta o importa histórico real para '+$('labSymbol').value+' antes de calcular resultados.</small>';
+});
