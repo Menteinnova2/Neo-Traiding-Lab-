@@ -30,7 +30,7 @@ def build(dest, url="", key=""):
     (dest / "config.mjs").write_text("export default " + cfg + ";\n", encoding="utf-8")
     page = (ROOT / "index.html").read_text(encoding="utf-8")
     start, end = page.index("<script"), page.index("<title>")
-    page = page[:start] + '<script src="dashboard-market.js"></script>\n<script type="module" src="lab.mjs"></script>\n' + page[end:]
+    page = page[:start] + '<script type="module" src="lab.mjs"></script>\n<script src="dashboard-market.js"></script>\n' + page[end:]
     page = page.replace("<body>", '<body class="hidden">').replace("Vantage · M5 · Precios de MT5", "Cuentas conectadas · Datos persistentes")
     # La web SaaS no expone el antiguo gráfico MT5: TradingView es la única vista de gráficos.
     page = page.replace("V1.4 privada", "Web privada").replace("Cambiar alias", "Perfil y cuentas")
