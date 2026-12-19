@@ -50,27 +50,27 @@
 </header>
 <main class="main">
 <h1 id="pageTitle" class="sr-only">Panel de mercado</h1>
-<section id="home" class="full active market-home">
-  <div class="market-hero">
-    <div class="market-intro">
-      <span class="eyebrow">NEO TRADING MARKET DESK</span>
-      <h1>Mercados CFD.<br><strong>Contexto en tiempo real.</strong></h1>
-      <p>Cotizaciones CFD desde tu conexión de mercado, sesiones globales, noticias relevantes y tus cuentas en una terminal.</p>
-      <div class="market-actions"><button class="primary" data-go="tradingview">Abrir TradingView</button><button class="secondary" data-go="journal">Trading Journal</button></div>
-    </div>
-    <div class="market-board j-card">
-      <div class="market-board-head"><h3>Mercados destacados</h3><span id="marketUpdated" class="muted">Esperando datos</span></div>
-      <div id="marketQuotes" class="quote-list">
-        <div class="quote-row"><b>XAUUSD</b><span>Oro</span><strong>—</strong><em>Sin datos</em></div>
-        <div class="quote-row"><b>NASDAQ</b><span>Nasdaq 100</span><strong>—</strong><em>Sin datos</em></div>
-        <div class="quote-row"><b>EURUSD</b><span>Euro / Dólar</span><strong>—</strong><em>Sin datos</em></div>
-        <div class="quote-row"><b>BTCUSD</b><span>Bitcoin</span><strong>—</strong><em>Sin datos</em></div>
-      </div>
-    </div>
+<section id="home" class="full active neo-desk">
+  <div class="desk-heading"><div><span class="eyebrow">NEO TRADING IA · CFD DESK</span><h2>Dashboard institucional</h2><p>Mercado, sesiones y cuentas conectadas en una sola vista.</p></div><div class="desk-live"><i></i><span id="marketUpdated">Esperando mercado</span></div></div>
+  <div class="session-strip" aria-label="Sesiones mundiales">
+    <div><span>SYDNEY</span><b data-clock="Australia/Sydney">--:--:--</b><small data-session="sydney">Sesión</small></div>
+    <div><span>TOKIO</span><b data-clock="Asia/Tokyo">--:--:--</b><small data-session="tokyo">Sesión</small></div>
+    <div><span>LONDRES</span><b data-clock="Europe/London">--:--:--</b><small data-session="london">Sesión</small></div>
+    <div><span>NUEVA YORK</span><b data-clock="America/New_York">--:--:--</b><small data-session="newyork">Sesión</small></div>
   </div>
-  <div class="market-columns">
-    <section class="j-card news-card"><div class="market-board-head"><h3>Noticias relevantes</h3><span class="muted">Mercados</span></div><div id="marketNews" class="news-list"><p class="muted">Conecta una fuente gratuita de noticias para mostrar titulares actuales. No se mostrarán noticias inventadas.</p></div></section>
-    <section class="j-card accounts-card"><div class="market-board-head"><h3>Mis cuentas</h3><button class="link-button" data-go="journal">Ver Journal</button></div><div id="accountDashboard" class="account-dashboard"><div class="account-empty"><p class="muted">Tus cuentas conectadas aparecerán aquí con balance, P/L y última sincronización.</p></div></div></section>
+  <div class="desk-kpis">
+    <article class="terminal-card" data-market="XAUUSD"><span>ORO · XAUUSD</span><b>—</b><p>Esperando cotización</p><small>MT5</small></article>
+    <article class="terminal-card" data-market="NAS100ft.r"><span>NASDAQ 100</span><b>—</b><p>Esperando cotización</p><small>MT5</small></article>
+    <article class="terminal-card"><span>CUENTAS CONECTADAS</span><b id="dashAccountCount">—</b><p>Trading Journal</p><small id="dashAccountState">Esperando sincronización</small></article>
+    <article class="terminal-card"><span>P/L CONSOLIDADO</span><b id="dashPnl">—</b><p id="dashPnlHint">Datos de tus cuentas</p><small>Solo datos persistidos</small></article>
+  </div>
+  <div class="desk-main">
+    <section class="terminal-panel market-chart-panel"><div class="panel-head"><div><span>MARKET PULSE</span><h3 id="pulseTitle">XAUUSD · M5</h3></div><div class="chart-tabs"><button type="button" class="active" data-pulse="XAUUSD">XAU</button><button type="button" data-pulse="NAS100ft.r">NAS100</button></div></div><div class="pulse-chart"><canvas id="marketPulse" aria-label="Evolución reciente del mercado"></canvas><div id="pulseEmpty">Esperando velas reales del mercado…</div></div></section>
+    <aside class="terminal-panel account-snapshot"><div class="panel-head"><div><span>PORTFOLIO</span><h3>Mis cuentas</h3></div><button class="link-button" data-go="journal">Journal</button></div><div id="accountDashboard"><p class="muted">Las cuentas conectadas aparecerán aquí con balance, P/L y última sincronización.</p></div></aside>
+  </div>
+  <div class="desk-bottom">
+    <section class="terminal-panel"><div class="panel-head"><div><span>LIVE MARKET</span><h3>Cotizaciones</h3></div><span class="muted">MT5 · solo lectura</span></div><div class="quote-terminal"><div><b>Activo</b><b>Bid</b><b>Ask / Spread</b><b>Estado</b></div><div data-quote="XAUUSD"><strong>XAUUSD</strong><span>—</span><span>—</span><em>Sin datos</em></div><div data-quote="NAS100ft.r"><strong>NAS100</strong><span>—</span><span>—</span><em>Sin datos</em></div></div></section>
+    <section class="terminal-panel"><div class="panel-head"><div><span>NEWS WIRE</span><h3>Noticias relevantes</h3></div><span class="muted">Mercados</span></div><div id="marketNews" class="news-list"><p class="muted">Esperando una fuente de noticias verificable. Neo Trading IA no inventará titulares.</p></div></section>
   </div>
 </section>
 <section id="crypto" class="full">
