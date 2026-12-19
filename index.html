@@ -50,10 +50,27 @@
 </header>
 <main class="main">
 <h1 id="pageTitle" class="sr-only">Panel de mercado</h1>
-<section id="home" class="full active">
-  <div class="j-head"><div><h2>Dashboard</h2><p>Resumen de tus cuentas conectadas al Trading Journal</p></div></div>
-  <div id="accountDashboard" class="account-dashboard">
-    <article class="j-card account-empty"><h3>Cuentas de trading</h3><p class="muted">Añade tus cuentas desde Trading Journal. Aquí verás balance, P/L y estado de sincronización de cada una.</p><button class="secondary" data-go="journal">Gestionar cuentas</button></article>
+<section id="home" class="full active market-home">
+  <div class="market-hero">
+    <div class="market-intro">
+      <span class="eyebrow">PIPSFOREVER MARKET DESK</span>
+      <h1>Tu mercado.<br><strong>En una sola vista.</strong></h1>
+      <p>Precios destacados, contexto del día, noticias relevantes y tus cuentas de trading sin salir de PipsForever.</p>
+      <div class="market-actions"><button class="primary" data-go="tradingview">Abrir TradingView</button><button class="secondary" data-go="journal">Trading Journal</button></div>
+    </div>
+    <div class="market-board j-card">
+      <div class="market-board-head"><h3>Mercados destacados</h3><span id="marketUpdated" class="muted">Esperando datos</span></div>
+      <div id="marketQuotes" class="quote-list">
+        <div class="quote-row"><b>XAUUSD</b><span>Oro</span><strong>—</strong><em>Sin datos</em></div>
+        <div class="quote-row"><b>NASDAQ</b><span>Nasdaq 100</span><strong>—</strong><em>Sin datos</em></div>
+        <div class="quote-row"><b>EURUSD</b><span>Euro / Dólar</span><strong>—</strong><em>Sin datos</em></div>
+        <div class="quote-row"><b>BTCUSD</b><span>Bitcoin</span><strong>—</strong><em>Sin datos</em></div>
+      </div>
+    </div>
+  </div>
+  <div class="market-columns">
+    <section class="j-card news-card"><div class="market-board-head"><h3>Noticias relevantes</h3><span class="muted">Mercados</span></div><div id="marketNews" class="news-list"><p class="muted">Conecta una fuente gratuita de noticias para mostrar titulares actuales. No se mostrarán noticias inventadas.</p></div></section>
+    <section class="j-card accounts-card"><div class="market-board-head"><h3>Mis cuentas</h3><button class="link-button" data-go="journal">Ver Journal</button></div><div id="accountDashboard" class="account-dashboard"><div class="account-empty"><p class="muted">Tus cuentas conectadas aparecerán aquí con balance, P/L y última sincronización.</p></div></div></section>
   </div>
 </section>
 <section id="journal" class="full" aria-label="Trading Journal"></section>
