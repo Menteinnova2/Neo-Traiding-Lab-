@@ -33,11 +33,6 @@ def build(dest, url="", key=""):
     page = page[:start] + '<script type="module" src="lab.mjs"></script>\n' + page[end:]
     page = page.replace("<body>", '<body class="hidden">').replace("Vantage · M5 · Precios de MT5", "Cuentas conectadas · Datos persistentes")
     # La web SaaS no expone el antiguo gráfico MT5: TradingView es la única vista de gráficos.
-    page = re.sub(r'<button class="active" data-view="dashboard".*?</button>\\s*', '', page, count=1, flags=re.S)
-    page = page.replace('<button data-view="home">', '<button class="active" data-view="home" aria-current="page">', 1)
-    page = page.replace('<section id="dashboard" class="full active">', '<section id="dashboard" class="full hidden">', 1)
-    page = page.replace('<section id="home" class="full">', '<section id="home" class="full active">', 1)
-    page = page.replace('<button data-view="settings"', '<button data-view="settings" class="web-secondary"', 1)
     page = page.replace("V1.4 privada", "Web privada").replace("Cambiar alias", "Perfil y cuentas")
     page = page[:page.index("<p>Se comprueban las cinco")] + """
 <p>Los gráficos muestran el último corte disponible de la cuenta seleccionada.

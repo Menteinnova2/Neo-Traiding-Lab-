@@ -16,7 +16,7 @@ let size=pageSize(), payload=null, reviews=new Map(), page=0, selected=null, loa
 const money=n=>Number.isFinite(n)?(n>0?'+':'')+n.toLocaleString('es-ES',{minimumFractionDigits:payload.digits,maximumFractionDigits:payload.digits,useGrouping:'always'}):'—';
 const journalOpen=()=>root.classList.contains('active');
 root.innerHTML=`
-  <header class="j-head"><div><h2>Trading Journal</h2><p id="j-status" role="status">Historial de MT5 · Solo lectura</p></div>
+  <header class="j-head"><div><h2>Trading Journal</h2><p id="j-status" role="status">Historial de cuenta · Solo lectura</p></div>
     <div><button class="secondary" id="j-about" aria-label="Cómo funciona el diario">Guía</button>
     <button class="j-main" id="j-reload"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v6h6M4 11a8 8 0 1 1 1 6"/></svg>Actualizar</button></div>
   </header>
@@ -64,7 +64,7 @@ root.innerHTML=`
     <div id="cal-content"></div>
     <footer class="cal-foot">
       <span id="cal-source"></span>
-      <button id="cal-sync" aria-label="Sincronizar calendario con MT5" title="Actualizar datos de MT5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v6h6M4 11a8 8 0 1 1 1 6"/></svg></button>
+      <button id="cal-sync" aria-label="Sincronizar calendario" title="Actualizar historial de la cuenta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v6h6M4 11a8 8 0 1 1 1 6"/></svg></button>
       <button id="cal-today">Hoy</button>
       <button id="cal-last">Último cierre</button>
       <button id="cal-help">Cómo se calcula</button>
@@ -86,10 +86,10 @@ root.innerHTML=`
   </dialog>
   <dialog id="j-info" aria-label="Cómo funciona el diario">
     <div class="j-line"><h2>Cómo leer el diario</h2><button data-dismiss aria-label="Cerrar guía">×</button></div>
-    <p><b>Historial de Vantage.</b> Al entrar se consultan los cierres de MT5. Mientras el diario está abierto se comprueban los cambios cada 30 segundos. Los cierres parciales se agrupan hasta cerrar toda la posición.</p>
+    <p><b>Historial de cuenta.</b> El diario utiliza el historial persistente de la cuenta seleccionada. El origen puede ser API compatible del bróker, CSV/HTML o el conector MT5 local. Los cierres parciales se agrupan hasta cerrar toda la posición.</p>
     <p><b>Resultado neto.</b> Beneficio de las ejecuciones más comisiones, tasas y swap asociados. Se excluyen depósitos, retiradas y operaciones aún abiertas. La curva empieza en cero y sigue los filtros de cierre.</p>
     <p><b>Acierto</b> es la proporción de cierres con beneficio. El <b>factor de beneficio</b> divide las ganancias entre el valor absoluto de las pérdidas. Sin pérdidas se deja en blanco.</p>
-    <p><b>Sesión orientativa.</b> Se usa la hora de entrada de MT5. Asia de 00 a 08 h, Londres de 08 a 14 h y Nueva York de 14 a 22 h. Son franjas fijas, sin ajustes de verano. Puedes corregirlas en cada ficha.</p>
+    <p><b>Sesión orientativa.</b> Se usa la hora de entrada registrada por la fuente de la cuenta. Asia de 00 a 08 h, Londres de 08 a 14 h y Nueva York de 14 a 22 h. Son franjas fijas, sin ajustes de verano. Puedes corregirlas en cada ficha.</p>
     <p><b>Revisión personal.</b> Abre una fila para anotar tu estrategia, emociones, riesgo y capturas. Se guardan en este navegador para esta dirección, separadas por cuenta. Borrar los datos del sitio elimina tus anotaciones.</p>
     <p>Los grupos describen tus operaciones pasadas. Compara siempre el tamaño de las muestras.</p>
   </dialog>
