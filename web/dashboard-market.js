@@ -1,54 +1,50 @@
 'use strict';
-const q=(s,r=document)=>r.querySelector(s);
-const qa=(s,r=document)=>[...r.querySelectorAll(s)];
-const money=(n,d=2)=>Number.isFinite(Number(n))?new Intl.NumberFormat('es-ES',{maximumFractionDigits:d}).format(Number(n)):'—';
-
+const q=(s,r=document)=>r.querySelector(s), qa=(s,r=document)=>[...r.querySelectorAll(s)];
+const fmt=(n,d=2)=>Number.isFinite(Number(n))?new Intl.NumberFormat('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d}).format(Number(n)):'—';
+const symbols=[
+  {label:'XAUUSD',api:'XAUUSD',digits:2},
+  {label:'NASDAQ',api:'NAS100',fallback:['USTEC','US100','NAS100USD'],digits:2},
+  {label:'EURUSD',api:'EURUSD',digits:5},
+  {label:'BTCUSD',api:'BTCUSD',fallback:['BTCUSDT'],digits:2}
+];
 qa('[data-go]').forEach(b=>b.addEventListener('click',()=>q('[data-view="'+b.dataset.go+'"]')?.click()));
-
-async function gold(){
-  try{
-    const r=await fetch('https://xaus.com/api/v1/spot?compact=1',{cache:'no-store'});
-    if(!r.ok)throw Error(r.status);
-    const x=await r.json();
-    const price=Number(x.price??x.gold?.price??x.spot??x.usd);
-    const row=q('#marketQuotes .quote-row');
-    if(Number.isFinite(price)){q('strong',row).textContent='$ '+money(price,2);q('em',row).textContent='Spot';}
-  }catch(e){}
+function paint(row,x,s){
+  const bid=Number(x.bid),ask=Number(x.ask),mid=Number(x.mid??((bid+ask)/2)),change=Number(x.dayDiffPercent??x.changePercent??x.percentChange);
+  if(!Number.isFinite(mid))throw Error('precio no disponible');
+  q('strong',row).textContent=fmt(mid,s.digits);
+  const e=q('em',row); e.textContent=Number.isFinite(change)?(change>=0?'+':'')+fmt(change,2)+' %':'LIVE';
+  e.classList.toggle('up',Number.isFinite(change)&&change>=0);e.classList.toggle('down',Number.isFinite(change)&&change<0);
 }
-async function crypto(){
-  try{
-    const r=await fetch('https://api.binance.com/api/v3/ticker/24hr?symbol=BTCUSDT',{cache:'no-store'});
-    if(!r.ok)throw Error(r.status); const x=await r.json();
-    const row=qa('#marketQuotes .quote-row')[3], ch=Number(x.priceChangePercent);
-    q('strong',row).textContent='$ '+money(x.lastPrice,2);
-    q('em',row).textContent=(ch>=0?'+':'')+money(ch,2)+' %';
-  }catch(e){}
+async function tick(name){const r=await fetch('https://biquote.io/api/'+encodeURIComponent(name),{cache:'no-store'});if(!r.ok)throw Error(r.status);return r.json()}
+async function market(){
+  const rows=qa('#marketQuotes .quote-row');
+  await Promise.allSettled(symbols.map(async(s,i)=>{
+    const names=[s.api,...(s.fallback||[])]; let last;
+    for(const name of names){try{const x=await tick(name);paint(rows[i],x,s);return}catch(e){last=e}}
+    q('strong',rows[i]).textContent='—';q('em',rows[i]).textContent='Sin feed';
+    throw last;
+  }));
+  const u=q('#marketUpdated');if(u)u.textContent='En vivo · '+new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
 }
 async function news(){
   try{
-    const u='https://news.google.com/rss/search?q=when:24h+(gold+OR+nasdaq+OR+forex+OR+bitcoin)+markets&hl=es&gl=ES&ceid=ES:es';
-    const proxy='https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(u);
-    const r=await fetch(proxy,{cache:'no-store'}); if(!r.ok)throw Error(r.status); const x=await r.json();
-    if(!Array.isArray(x.items)||!x.items.length)throw Error('empty');
-    const box=q('#marketNews'); box.replaceChildren(...x.items.slice(0,6).map(n=>{
-      const a=document.createElement('article');a.className='news-item';
-      const link=document.createElement('a');link.href=n.link;link.target='_blank';link.rel='noopener noreferrer';link.textContent=n.title;
-      const small=document.createElement('small');small.textContent=new Date(n.pubDate).toLocaleString('es-ES',{dateStyle:'short',timeStyle:'short'});
-      a.append(link,small);return a;
-    }));
-  }catch(e){}
+    const r=await fetch('https://biquote.io/api/news/market',{cache:'no-store'});if(!r.ok)throw Error(r.status);const data=await r.json();
+    const items=Array.isArray(data)?data:(data.items||data.news||[]);
+    if(!items.length)throw Error('empty');
+    q('#marketNews').replaceChildren(...items.slice(0,7).map(n=>{const a=document.createElement('article');a.className='news-item';
+      const link=document.createElement(n.url||n.link?'a':'span');link.textContent=n.title||n.headline||'Actualización de mercado';
+      if(link.tagName==='A'){link.href=n.url||n.link;link.target='_blank';link.rel='noopener noreferrer'}
+      const sm=document.createElement('small');sm.textContent=[n.source,n.publishedAt||n.pubDate||n.time].filter(Boolean).join(' · ');
+      a.append(link,sm);return a;}));
+  }catch(e){const box=q('#marketNews');if(box)box.innerHTML='<p class="muted">Noticias temporalmente no disponibles. Los precios siguen actualizándose.</p>'}
 }
 async function accounts(){
-  const cloud=window.pfCloud;if(!cloud?.rest)return;
-  try{
-    const rows=await cloud.rest('pf_accounts?select=*&order=created_at.asc');
-    const box=q('#accountDashboard'); if(!Array.isArray(rows)||!rows.length)return;
-    box.replaceChildren(...rows.map(a=>{const el=document.createElement('article');el.className='j-card';
-      const h=document.createElement('h3');h.textContent=a.label||a.broker||'Cuenta';
-      const bal=document.createElement('strong');bal.textContent=a.balance==null?'Balance —':'Balance '+money(a.balance,a.digits??2)+' '+(a.currency||'');
-      const meta=document.createElement('p');meta.className='muted';meta.textContent=(a.broker||'Broker')+' · '+(a.kind||'Cuenta')+(a.synced_at?' · '+new Date(a.synced_at).toLocaleString('es-ES'):' · Sin sincronizar');
-      el.append(h,bal,meta);return el;}));
-  }catch(e){}
+ const cloud=window.pfCloud;if(!cloud?.rest)return;
+ try{const rows=await cloud.rest('pf_accounts?select=*&order=created_at.asc'),box=q('#accountDashboard');if(!Array.isArray(rows)||!rows.length)return;
+ box.replaceChildren(...rows.map(a=>{const el=document.createElement('article');el.className='j-card';const h=document.createElement('h3');h.textContent=a.label||a.broker||'Cuenta';
+ const bal=document.createElement('strong');bal.textContent=a.balance==null?'Balance —':'Balance '+fmt(a.balance,a.digits??2)+' '+(a.currency||'');
+ const meta=document.createElement('p');meta.className='muted';meta.textContent=(a.broker||'Broker')+' · '+(a.kind||'Cuenta')+(a.synced_at?' · '+new Date(a.synced_at).toLocaleString('es-ES'):' · Sin sincronizar');el.append(h,bal,meta);return el;}));
+ }catch(e){}
 }
-Promise.allSettled([gold(),crypto(),news(),accounts()]).finally(()=>{const u=q('#marketUpdated');if(u)u.textContent='Actualizado '+new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});});
-setInterval(()=>{gold();crypto();},60000);
+market();news();accounts();
+setInterval(market,5000);setInterval(news,300000);

@@ -46,7 +46,7 @@ El chat, las preferencias y los análisis se conservan en este navegador. Las re
         for tf in TV_PERIODS:
             (dest / f"tv-{sym}-{tf}.html").write_bytes(tradingview_page(sym, tf))
     policy = ("default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
-              "img-src 'self' blob: data:; manifest-src 'self'; connect-src 'self' https://xaus.com https://api.binance.com https://api.rss2json.com " + url +
+              "img-src 'self' blob: data:; manifest-src 'self'; connect-src 'self' https://biquote.io " + url +
               "; frame-src 'self' https://www.tradingview-widget.com; frame-ancestors 'self'; "
               "base-uri 'none'; form-action 'none'; object-src 'none'")
     (dest / "_headers").write_text(f"""/*

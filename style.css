@@ -387,3 +387,4 @@ body:has(#tradingview.active) .external{display:inline-block;color:var(--cyan);b
 .news-list{display:grid;gap:2px}.news-item{padding:12px 0;border-bottom:1px solid #263750}.news-item:last-child{border:0}.news-item a{color:var(--ink);text-decoration:none}.news-item small{display:block;color:var(--muted);margin-top:5px}
 .link-button{all:unset;color:var(--cyan);cursor:pointer;font-size:12px}
 @media(max-width:900px){.market-hero,.market-columns{grid-template-columns:1fr}.market-board{align-self:auto}.market-intro{padding:18px 4px}.quote-row{grid-template-columns:75px 1fr auto}.quote-row em{display:none}}
+\n.quote-row em.up{color:#55dfb4}.quote-row em.down{color:#ff7897}\n
