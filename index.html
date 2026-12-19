@@ -36,7 +36,7 @@
   <div class="brand"><div class="logo">P</div><div><b>NEO TRADING</b><small>IA TRADING TERMINAL</small></div></div>
   <nav class="nav" aria-label="Principal">
     <button class="active" data-view="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="10" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="3" y="17" width="7" height="4" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/></svg>Dashboard</button>
-    <button data-view="crypto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7a4 4 0 0 1 0 8H7zm0 8h8a4 4 0 0 1 0 8H7zM11 1v20m4-20v3m0 16v3"/></svg>Criptomonedas</button><button data-view="tradingview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v16h18M6 14l5-5 4 3 6-7m-6 0h6v6"/></svg>TradingView</button>
+    <button data-view="strategy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9m5 10V5m5 14v-7m5 7V3M2 19h20"/></svg>Strategy Lab</button><button data-view="crypto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7a4 4 0 0 1 0 8H7zm0 8h8a4 4 0 0 1 0 8H7zM11 1v20m4-20v3m0 16v3"/></svg>Criptomonedas</button><button data-view="tradingview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v16h18M6 14l5-5 4 3 6-7m-6 0h6v6"/></svg>TradingView</button>
     <button data-view="pro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v8m8-15v11m8-14v9M2 9l5-5 5 2 9-5"/><rect x="2" y="14" width="4" height="4" rx=".7"/><rect x="10" y="9" width="4" height="5" rx=".7"/><rect x="18" y="5" width="4" height="4" rx=".7"/></svg>Neo Trading IA PRO</button>
     <button data-view="journal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h15v18H5zM3 7h4M3 12h4M3 17h4M10 8h6M10 12h6M10 16h4"/></svg>Trading Journal</button>
   </nav>
@@ -72,6 +72,24 @@
     <section class="terminal-panel"><div class="panel-head"><div><span>LIVE MARKET</span><h3>Cotizaciones</h3></div><span class="muted">MT5 · solo lectura</span></div><div class="quote-terminal"><div><b>Activo</b><b>Bid</b><b>Ask / Spread</b><b>Estado</b></div><div data-quote="XAUUSD"><strong>XAUUSD</strong><span>—</span><span>—</span><em>Sin datos</em></div><div data-quote="NAS100ft.r"><strong>NAS100</strong><span>—</span><span>—</span><em>Sin datos</em></div></div></section>
     <section class="terminal-panel"><div class="panel-head"><div><span>NEWS WIRE</span><h3>Noticias relevantes</h3></div><span class="muted">Mercados</span></div><div id="marketNews" class="news-list"><p class="muted">Esperando una fuente de noticias verificable. Neo Trading IA no inventará titulares.</p></div></section>
   </div>
+</section>
+<section id="strategy" class="full strategy-lab">
+ <div class="j-head"><div><span class="eyebrow">NEO STRATEGY LAB · RESEARCH</span><h2>Laboratorio de Backtesting</h2><p>Diseña, prueba y compara estrategias sin confundir resultados históricos con rentabilidad futura.</p></div><span class="tag">LAB · V0.1</span></div>
+ <div class="lab-grid">
+  <aside class="terminal-panel lab-config"><div class="panel-head"><div><span>CONFIGURACIÓN</span><h3>Nueva prueba</h3></div><span class="muted">Sin ejecución real</span></div>
+   <label>Motor<select id="labEngine"><option value="neo-cfd">Neo CFD Engine</option><option value="freqtrade">Freqtrade Adapter</option></select></label>
+   <label>Activo<select id="labSymbol"><option>XAUUSD</option><option>NAS100</option><option>BTC/USDT</option></select></label>
+   <div class="lab-two"><label>Temporalidad<select id="labTf"><option>M1</option><option>M5</option><option selected>M15</option><option>H1</option><option>H4</option></select></label><label>Capital inicial<input id="labCapital" type="number" value="10000" min="1"></label></div>
+   <label>Estrategia<select id="labStrategy"><option>EMA 9/21 + RSI</option><option>Estructura + Pullback</option><option>Personalizada</option></select></label>
+   <div class="lab-two"><label>Riesgo %<input id="labRisk" type="number" value="1" min=".1" step=".1"></label><label>Spread<input id="labSpread" type="number" placeholder="Real/histórico"></label></div>
+   <button id="runBacktest" class="primary" type="button">Ejecutar backtest</button><p class="lab-note">El motor no utilizará precios simulados. Necesita histórico válido antes de ejecutar.</p>
+  </aside>
+  <div class="lab-results">
+   <div class="desk-kpis lab-kpis"><article class="terminal-card"><span>NET P/L</span><b>—</b><p>Resultado neto</p></article><article class="terminal-card"><span>WIN RATE</span><b>—</b><p>Operaciones cerradas</p></article><article class="terminal-card"><span>MAX DRAWDOWN</span><b>—</b><p>Riesgo histórico</p></article><article class="terminal-card"><span>PROFIT FACTOR</span><b>—</b><p>Ganancias / pérdidas</p></article></div>
+   <section class="terminal-panel lab-equity"><div class="panel-head"><div><span>BACKTEST OUTPUT</span><h3>Equity Curve</h3></div><span id="labStatus" class="muted">Sin ejecutar</span></div><div class="lab-placeholder"><span>⌁</span><strong>Esperando histórico</strong><small>Selecciona una configuración y ejecuta el backtest.</small></div></section>
+  </div>
+ </div>
+ <div class="desk-bottom lab-bottom"><section class="terminal-panel"><div class="panel-head"><div><span>VALIDATION</span><h3>Control de sesgos</h3></div><span class="tag">ANTI-LOOKAHEAD</span></div><div class="validation-list"><p>○ Lookahead bias</p><p>○ Datos insuficientes</p><p>○ Costes y spread</p><p>○ Sobreoptimización</p></div></section><section class="terminal-panel"><div class="panel-head"><div><span>RESULTS</span><h3>Operaciones / Calendario</h3></div><span class="muted">Persistencia posterior</span></div><p class="muted">Aquí aparecerán trades, P/L diario y calendario cuando exista un backtest real.</p></section></div>
 </section>
 <section id="crypto" class="full">
   <div class="j-head"><div><span class="eyebrow">NEO CRYPTO TERMINAL</span><h2>Criptomonedas</h2><p>Flujo, Open Interest, RSI Thermal y señales activas.</p></div><span class="tag">Fase 2</span></div>
