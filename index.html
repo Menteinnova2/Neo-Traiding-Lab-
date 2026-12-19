@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#050710">
-<meta name="description" content="PipsForever AI Trading Lab — Trading Journal multicuenta y análisis con TradingView">
+<meta name="description" content="Neo Trading IA AI Trading Lab — Trading Journal multicuenta y análisis con TradingView">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="style.css">
@@ -13,11 +13,11 @@
 <script defer src="app.js"></script>
 <script type="module" src="pro.js"></script>
 <script type="module" src="journal.js"></script>
-<title>PipsForever · AI Trading Lab</title></head>
+<title>Neo Trading IA · AI Trading Lab</title></head>
 <body>
 <div id="auth" class="auth hidden">
 <div class="authbox">
-<div class="eyebrow">PIPSFOREVER · PERFIL LOCAL</div>
+<div class="eyebrow">NEO TRADING · PERFIL LOCAL</div>
 
 <h2>Tu alias</h2>
 <p>Solo se guarda en este navegador. No introduzcas tu contraseña de MT5.</p>
@@ -27,17 +27,17 @@
 <button class="primary" id="enter">Volver al panel</button></div></div>
 <div class="shell">
 <dialog id="siteMenu" aria-label="Menú lateral">
-  <div class="panelhead"><div class="brand"><div class="logo">P</div><div><b>PIPSFOREVER</b><small>AI TRADING LAB</small></div></div>
+  <div class="panelhead"><div class="brand"><div class="logo">P</div><div><b>NEO TRADING</b><small>IA TRADING TERMINAL</small></div></div>
   <button class="menu-icon" id="closeMenu" aria-label="Cerrar menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
   <nav aria-label="Secciones de la aplicación"></nav>
 </dialog>
 <header class="top">
   <button class="menu-icon" id="openMenu" aria-label="Abrir menú lateral" aria-controls="siteMenu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h12"/></svg></button>
-  <div class="brand"><div class="logo">P</div><div><b>PIPSFOREVER</b><small>AI TRADING LAB</small></div></div>
+  <div class="brand"><div class="logo">P</div><div><b>NEO TRADING</b><small>IA TRADING TERMINAL</small></div></div>
   <nav class="nav" aria-label="Principal">
     <button class="active" data-view="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="10" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="3" y="17" width="7" height="4" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/></svg>Dashboard</button>
-    <button data-view="tradingview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v16h18M6 14l5-5 4 3 6-7m-6 0h6v6"/></svg>TradingView</button>
-    <button data-view="pro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v8m8-15v11m8-14v9M2 9l5-5 5 2 9-5"/><rect x="2" y="14" width="4" height="4" rx=".7"/><rect x="10" y="9" width="4" height="5" rx=".7"/><rect x="18" y="5" width="4" height="4" rx=".7"/></svg>PipsForever PRO</button>
+    <button data-view="crypto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7a4 4 0 0 1 0 8H7zm0 8h8a4 4 0 0 1 0 8H7zM11 1v20m4-20v3m0 16v3"/></svg>Criptomonedas</button><button data-view="tradingview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v16h18M6 14l5-5 4 3 6-7m-6 0h6v6"/></svg>TradingView</button>
+    <button data-view="pro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v8m8-15v11m8-14v9M2 9l5-5 5 2 9-5"/><rect x="2" y="14" width="4" height="4" rx=".7"/><rect x="10" y="9" width="4" height="5" rx=".7"/><rect x="18" y="5" width="4" height="4" rx=".7"/></svg>Neo Trading IA PRO</button>
     <button data-view="journal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h15v18H5zM3 7h4M3 12h4M3 17h4M10 8h6M10 12h6M10 16h4"/></svg>Trading Journal</button>
   </nav>
   <div class="topright">
@@ -53,9 +53,9 @@
 <section id="home" class="full active market-home">
   <div class="market-hero">
     <div class="market-intro">
-      <span class="eyebrow">PIPSFOREVER MARKET DESK</span>
-      <h1>Tu mercado.<br><strong>En una sola vista.</strong></h1>
-      <p>Precios destacados, contexto del día, noticias relevantes y tus cuentas de trading sin salir de PipsForever.</p>
+      <span class="eyebrow">NEO TRADING MARKET DESK</span>
+      <h1>Mercados CFD.<br><strong>Contexto en tiempo real.</strong></h1>
+      <p>Cotizaciones CFD desde tu conexión de mercado, sesiones globales, noticias relevantes y tus cuentas en una terminal.</p>
       <div class="market-actions"><button class="primary" data-go="tradingview">Abrir TradingView</button><button class="secondary" data-go="journal">Trading Journal</button></div>
     </div>
     <div class="market-board j-card">
@@ -72,6 +72,10 @@
     <section class="j-card news-card"><div class="market-board-head"><h3>Noticias relevantes</h3><span class="muted">Mercados</span></div><div id="marketNews" class="news-list"><p class="muted">Conecta una fuente gratuita de noticias para mostrar titulares actuales. No se mostrarán noticias inventadas.</p></div></section>
     <section class="j-card accounts-card"><div class="market-board-head"><h3>Mis cuentas</h3><button class="link-button" data-go="journal">Ver Journal</button></div><div id="accountDashboard" class="account-dashboard"><div class="account-empty"><p class="muted">Tus cuentas conectadas aparecerán aquí con balance, P/L y última sincronización.</p></div></div></section>
   </div>
+</section>
+<section id="crypto" class="full">
+  <div class="j-head"><div><span class="eyebrow">NEO CRYPTO TERMINAL</span><h2>Criptomonedas</h2><p>Flujo, Open Interest, RSI Thermal y señales activas.</p></div><span class="tag">Fase 2</span></div>
+  <div class="j-card"><h3>Terminal cripto preparada</h3><p class="muted">El módulo <code>crypto_feed.py</code> se conectará a futuros públicos de Binance mediante REST/WebSocket sin API Key y funcionará en paralelo al feed CFD.</p></div>
 </section>
 <section id="journal" class="full" aria-label="Trading Journal"></section>
 <section id="dashboard" class="full hidden" aria-hidden="true">
@@ -168,7 +172,7 @@
   <button class="secondary wide" id="saveAnalysis" disabled>Guardar análisis</button>
 </section>
 <section id="chatPanel" class="panel tool-panel hidden">
-  <div class="panelhead"><h2>✧ Copiloto PipsForever</h2><span class="status">Motor local</span></div>
+  <div class="panelhead"><h2>✧ Copiloto Neo Trading IA</h2><span class="status">Motor local</span></div>
   <div class="notice">Usa reglas locales y velas de MT5. No envía órdenes.</div>
   <div class="chatlog" id="chatlog" role="log" aria-label="Conversación"></div>
   <form class="composer" id="chatForm"><input id="chatInput" autocomplete="off" aria-label="Pregunta al copiloto" placeholder="Analiza M5…" required>
@@ -189,12 +193,12 @@
 </section>
 </div>
 </section>
-<section id="pro" class="full" aria-label="PipsForever PRO">
-  <nav id="proNav" aria-label="PipsForever PRO"></nav>
+<section id="pro" class="full" aria-label="Neo Trading IA PRO">
+  <nav id="proNav" aria-label="Neo Trading IA PRO"></nav>
   <div id="proBody"></div>
   <footer class="pf-disclaimer">
     <p>Uso educativo y analítico. El Order Flow y el Cumulative Delta son estimaciones. El PF Score mide confluencias técnicas y no expresa probabilidades de éxito. Los Order Blocks no demuestran la existencia de órdenes institucionales. Ninguna herramienta garantiza rentabilidad.</p>
-    <span>© 2026 PipsForever AI Trading Lab — BrayamPips.</span>
+    <span>© 2026 Neo Trading IA AI Trading Lab — BrayamPips.</span>
   </footer>
 </section>
 <section id="tradingview" class="full">
@@ -207,8 +211,8 @@
     <button class="secondary" id="tvReload">Recargar</button>
   </div>
   <div id="tvChart"><p id="tvMessage" role="status"></p></div>
-  <section class="tv-intelligence panel" aria-label="PipsForever Market Intelligence">
-    <div class="panelhead"><div><h2>PipsForever Market Intelligence</h2><p class="muted">Dirección → Ubicación → Reacción → Confirmación</p></div><span class="tag">Solo lectura</span></div>
+  <section class="tv-intelligence panel" aria-label="Neo Trading IA Market Intelligence">
+    <div class="panelhead"><div><h2>Neo Trading IA Market Intelligence</h2><p class="muted">Dirección → Ubicación → Reacción → Confirmación</p></div><span class="tag">Solo lectura</span></div>
     <div class="tv-intel-grid">
       <article><span>H4</span><b id="tvH4">Sin datos</b></article>
       <article><span>H1</span><b id="tvH1">Sin datos</b></article>
@@ -263,7 +267,7 @@
 <section id="settings" class="full">
 <div class="panel guide">
 <h2>Ajustes · <span id="who">Perfil local</span></h2>
-<p>PipsForever AI Trading Lab · V1.4 privada · <span id="sideSymbol">XAUUSD</span></p>
+<p>Neo Trading IA AI Trading Lab · V1.4 privada · <span id="sideSymbol">XAUUSD</span></p>
 <h3>MetaTrader 5 · Solo lectura</h3>
 
 <p id="connectionDetail">Buscando la sesión de Vantage.</p>
