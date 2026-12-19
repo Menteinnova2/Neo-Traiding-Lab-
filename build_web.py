@@ -11,7 +11,7 @@ from tradingview_page import tradingview_page, TV_PERIODS, TV_SYMBOLS
 ROOT = Path(__file__).resolve().parent
 SHARED = ("app.js", "pro.js", "journal.js", "journal-model.mjs", "pro-model.mjs", "pro-charts.mjs",
           "style.css", "journal.css", "pro.css", "manifest.webmanifest", "icon.svg")
-WEB = ("access.css", "access.mjs", "api.mjs", "import.mjs", "lab.mjs")
+WEB = ("access.css", "access.mjs", "api.mjs", "import.mjs", "lab.mjs", "dashboard-market.js")
 
 
 def build(dest, url="", key=""):
@@ -30,7 +30,7 @@ def build(dest, url="", key=""):
     (dest / "config.mjs").write_text("export default " + cfg + ";\n", encoding="utf-8")
     page = (ROOT / "index.html").read_text(encoding="utf-8")
     start, end = page.index("<script"), page.index("<title>")
-    page = page[:start] + '<script type="module" src="lab.mjs"></script>\n' + page[end:]
+    page = page[:start] + '<script src="dashboard-market.js"></script>\n<script type="module" src="lab.mjs"></script>\n' + page[end:]
     page = page.replace("<body>", '<body class="hidden">').replace("Vantage · M5 · Precios de MT5", "Cuentas conectadas · Datos persistentes")
     # La web SaaS no expone el antiguo gráfico MT5: TradingView es la única vista de gráficos.
     page = page.replace("V1.4 privada", "Web privada").replace("Cambiar alias", "Perfil y cuentas")
@@ -46,7 +46,7 @@ El chat, las preferencias y los análisis se conservan en este navegador. Las re
         for tf in TV_PERIODS:
             (dest / f"tv-{sym}-{tf}.html").write_bytes(tradingview_page(sym, tf))
     policy = ("default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
-              "img-src 'self' blob: data:; manifest-src 'self'; connect-src 'self' " + url +
+              "img-src 'self' blob: data:; manifest-src 'self'; connect-src 'self' https://xaus.com https://api.binance.com https://api.rss2json.com " + url +
               "; frame-src 'self' https://www.tradingview-widget.com; frame-ancestors 'self'; "
               "base-uri 'none'; form-action 'none'; object-src 'none'")
     (dest / "_headers").write_text(f"""/*
