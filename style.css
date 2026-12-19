@@ -365,3 +365,25 @@ body:has(#tradingview.active) .external{display:inline-block;color:var(--cyan);b
 .tv-intel-grid span{display:block;color:var(--muted);font-size:11px}
 .tv-intel-grid b{display:block;margin-top:5px;color:#eaf2ff}
 @media(max-width:720px){.tv-intel-grid{grid-template-columns:repeat(2,1fr)}}
+
+
+/* Market information dashboard */
+.market-home{overflow:auto;padding:clamp(14px,2vw,28px)}
+.market-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(420px,.95fr);gap:22px;align-items:stretch;max-width:1500px;margin:0 auto}
+.market-intro{padding:clamp(22px,4vw,56px) clamp(8px,2vw,26px)}
+.eyebrow{font-size:11px;letter-spacing:.18em;color:#d7b85b;font-weight:800}
+.market-intro h1{font-size:clamp(38px,5vw,72px);line-height:.98;margin:14px 0 18px;letter-spacing:-.04em}
+.market-intro h1 strong{color:#d8b64c;font-weight:800}
+.market-intro p{max-width:650px;color:var(--muted);font-size:15px;line-height:1.65}
+.market-actions{display:flex;gap:10px;margin-top:24px}
+.market-board{padding:18px;align-self:center}
+.market-board-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.market-board-head h3{margin:0}
+.quote-list{display:grid}
+.quote-row{display:grid;grid-template-columns:90px 1fr minmax(100px,auto) 90px;gap:10px;align-items:center;padding:13px 4px;border-bottom:1px solid #263750}
+.quote-row:last-child{border-bottom:0}.quote-row span{color:var(--muted)}.quote-row strong{text-align:right;font-variant-numeric:tabular-nums}.quote-row em{text-align:right;color:var(--muted);font-style:normal;font-size:12px}
+.market-columns{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;max-width:1500px;margin:18px auto 0}
+.news-card,.accounts-card{padding:18px;min-height:220px}
+.news-list{display:grid;gap:2px}.news-item{padding:12px 0;border-bottom:1px solid #263750}.news-item:last-child{border:0}.news-item a{color:var(--ink);text-decoration:none}.news-item small{display:block;color:var(--muted);margin-top:5px}
+.link-button{all:unset;color:var(--cyan);cursor:pointer;font-size:12px}
+@media(max-width:900px){.market-hero,.market-columns{grid-template-columns:1fr}.market-board{align-self:auto}.market-intro{padding:18px 4px}.quote-row{grid-template-columns:75px 1fr auto}.quote-row em{display:none}}
