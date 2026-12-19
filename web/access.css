@@ -39,7 +39,7 @@ input,select{width:100%;font-size:14px;font-weight:400;padding:12px}
 .main:hover{background:#865df3}
 #authNote,#notice{font-size:13px;color:var(--cyan);white-space:pre-line}
 #authNote{margin:16px 0}
-#space{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}
+#space{height:100dvh;display:grid;grid-template-rows:auto auto minmax(0,1fr)}
 #bar{padding:6px 14px;border-bottom:1px solid var(--edge);background:linear-gradient(95deg,#141c34,#19122c);gap:8px;font-size:12px}
 #bar select{width:min(300px,32vw);font-weight:600;color:var(--cyan);font-size:12px}
 #bar button,#bar select{padding:7px 10px}
@@ -77,3 +77,6 @@ summary{font-size:14px;color:var(--violet);font-weight:600}
  .grid{grid-template-columns:1fr}
  input,select{font-size:16px}
 }
+
+#accountCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;padding:8px 14px;background:#090e1b;border-bottom:1px solid var(--edge)}
+.account-card{border:1px solid var(--edge);border-radius:11px;padding:9px 11px;background:linear-gradient(145deg,#10182b,#0b1020);min-width:0}.account-card.active{border-color:#8065d1;box-shadow:0 0 18px #7140e21c}.account-card button{all:unset;display:block;width:100%;cursor:pointer}.account-card b,.account-card small,.account-card span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.account-card b{color:var(--ink)}.account-card span{color:var(--cyan);font-variant-numeric:tabular-nums;margin-top:3px}.account-card small{color:var(--muted);margin-top:2px}
