@@ -77,22 +77,35 @@ async function list(){
   accounts=await rest('pf_accounts?select=*&order=created_at.asc');
   $('accounts').replaceChildren(...accounts.map(a=>new Option(a.label+' · '+kinds[a.kind]+' · '+a.currency,a.id)));
   if(!accounts.length)$('accounts').add(new Option('Sin cuentas',''));
+  renderCards();
 }
 function stamp(s){return new Date(s).toLocaleString('es-ES',{dateStyle:'short',timeStyle:'short'})}
+function renderCards(){
+  const box=$('accountCards');
+  if(!box)return;
+  box.replaceChildren(...accounts.map(a=>{
+    const card=document.createElement('article'); card.className='account-card'+(selected?.id===a.id?' active':'');
+    const btn=document.createElement('button'); btn.type='button';
+    const title=document.createElement('b'); title.textContent=a.label;
+    const pl=document.createElement('span'); pl.textContent=a.balance==null?'Balance —':'Balance '+Number(a.balance).toFixed(a.digits)+' '+a.currency;
+    const meta=document.createElement('small'); meta.textContent=a.broker+' · '+kinds[a.kind]+(a.synced_at?' · '+stamp(a.synced_at):' · Sin sincronizar');
+    btn.append(title,pl,meta); btn.onclick=()=>activate(a); card.append(btn); return card;
+  }));
+}
 function status(){
   const a=selected;
-  $('sync').hidden=!a;
+  $('sync').hidden=!a||a.source==='api';
   if(!a){$('state').textContent='Añade tu primera cuenta';return}
   $('accounts').value=a.id;
   const last=a.synced_at?'Último corte '+stamp(a.synced_at):'Sin historial guardado';
   const state=a.failed_at?'Error de lectura · ':a.requested?'En cola · ':a.balance!=null?
     a.balance.toFixed(a.digits)+' '+a.currency+' · ':'';
   $('state').textContent=state+last;
-  $('sync').textContent=a.source==='file'?'Importar':a.linked?'Sincronizar':'Vincular';
+  $('sync').textContent=a.source==='file'?'Importar':a.source==='api'?'API no disponible':a.linked?'Sincronizar':'Vincular';
   $('sync').disabled=!!a.requested;
 }
 function activate(a){
-  selected=a;status();
+  selected=a;status();renderCards();
   $('workspace').replaceChildren();
   window.pfBridge=null;
   frame=null;
@@ -167,7 +180,7 @@ handle('newAccount',async form=>{
   const [created]=await rest('pf_accounts','POST',values,{Prefer:'return=representation'});
   await list();form.reset();
   activate(accounts.find(a=>a.id===created.id));
-  manage();$('notice').textContent='Cuenta añadida. '+(created.source==='mt5'?'Vincula ahora el lector de Windows.':'Selecciona tu exportación.');
+  manage();$('notice').textContent='Cuenta añadida. '+(created.source==='mt5'?'Vincula ahora el lector de Windows.':created.source==='file'?'Selecciona tu exportación.':'Cuenta creada. La API permanecerá sin sincronizar hasta disponer de una integración compatible.');
 });
 handle('rename',async form=>{
   const id=selected.id;
