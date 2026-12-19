@@ -1,4 +1,4 @@
-"""Servidor local de PipsForever. Interfaz y consultas de solo lectura."""
+"""Servidor local de Neo Trading IA. Fuentes financieras de solo lectura."""
 import argparse
 import http.client
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -13,7 +13,7 @@ from market import MarketFeed, FRAMES, INTERVAL, SYMBOL, SYMBOLS
 
 ROOT = Path(__file__).resolve().parent
 HOST = "127.0.0.1"
-APP_ID = "pipsforever-v1.4-readonly"
+APP_ID = "neo-trading-ia-v1-readonly"
 ASSETS = {
     "/": ("index.html", "text/html; charset=utf-8"),
     "/index.html": ("index.html", "text/html; charset=utf-8"),
@@ -167,14 +167,14 @@ def start(open_browser=True):
         except OSError:
             if existing_instance(port):
                 url = f"http://{HOST}:{port}/"
-                print("PipsForever ya está en marcha.", url, flush=True)
+                print("Neo Trading IA ya está en marcha.", url, flush=True)
                 if open_browser:
                     webbrowser.open(url)
                 return
     if not server:
         raise SystemExit("No se pudo abrir un puerto local entre 8765 y 8775.")
     url = f"http://{HOST}:{port}/"
-    print(f"PipsForever V1.4 | MT5 solo lectura | {url}", flush=True)
+    print(f"Neo Trading IA | CFD/MT5 solo lectura | {url}", flush=True)
     print("Mantén esta ventana abierta. Pulsa Ctrl+C para terminar.", flush=True)
     with server:
         server.feed = MarketFeed()
@@ -190,7 +190,7 @@ def start(open_browser=True):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="PipsForever AI Trading Lab")
+    parser = argparse.ArgumentParser(description="Neo Trading IA")
     parser.add_argument("--no-browser", action="store_true", help="No abrir el navegador")
     start(not parser.parse_args().no_browser)
 

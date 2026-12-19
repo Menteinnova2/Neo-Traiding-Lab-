@@ -655,7 +655,7 @@ for (const btn of tvButtons) btn.onclick = () => {
   if (tvSymbol !== btn.dataset.tv) openTradingView(btn.dataset.tv);
 };
 $('tvReload').onclick = () => openTradingView(tvSymbol, true);
-const pageTitles = {home:'Dashboard',dashboard:'Gráficos MT5',journal:'Trading Journal',pro:'PipsForever PRO', tradingview:'Gráfico de TradingView', history:'Historial de análisis',
+const pageTitles = {home:'Dashboard CFDs',strategy:'Strategy Lab',crypto:'Criptomonedas',dashboard:'CFD Engine',journal:'Trading Journal',pro:'Neo Trading PRO', tradingview:'TradingView', history:'Historial de análisis',
   method:'Academia', settings:'Configuración'};
 const nav = document.querySelectorAll('[data-view]');
 const menu = $('siteMenu');
@@ -665,7 +665,7 @@ menu.addEventListener('click', event => {
   if (event.target === menu && event.clientX > menu.getBoundingClientRect().right) menu.close();
 });
 const destinations = [
-  ['home'],['dashboard'],['tradingview'],['pro'],
+  ['home'],['strategy'],['crypto'],['tradingview'],['pro'],
   ['radar','Smart Radar','M12 12 20 4M20 9a9 9 0 1 1-5-5M16 12a4 4 0 1 1-4-4','Próximamente'],
   ['chat','AI Copilot','m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3z','Local'],
   ['journal'],
@@ -714,26 +714,40 @@ function navigate(id){
 }
 for(const btn of nav) btn.onclick=()=>navigate(btn.dataset.view);
 for(const btn of document.querySelectorAll('[data-go]'))btn.onclick=()=>navigate(btn.dataset.go);
-let homePending=false;
-async function refreshHome(){
-  if(homePending||!$('home').classList.contains('active'))return;
-  homePending=true;
-  try{
-    await Promise.all([...document.querySelectorAll('[data-market]')].map(async el=>{
-      const ticker=el.dataset.market, value=el.querySelector('b'), hint=el.querySelector('p'), footer=el.querySelector('small');
-      try{
-        const res=cloud?await cloud.market(ticker):await fetch('/api/market?tf=M5&symbol='+encodeURIComponent(ticker),{cache:'no-store',signal:AbortSignal.timeout(4500)});
-        const data=await res.json();
-        if(!res.ok||data.symbol!==ticker||!data.bars?.length)throw Error(data.error||'Sin cotización válida.');
-        const r=wilderRsi(data.bars,RSI_LENGTH).at(-1);
-        if(!Number.isFinite(r))throw Error('Faltan velas para calcular el RSI.');
-        value.textContent=data.bid.toFixed(data.digits);
-        hint.textContent='Bid · Ask '+data.ask.toFixed(data.digits)+' · RSI (14) '+r.toFixed(2);
-        footer.textContent=timeText(data.tick_time,true)+' MT5 · '+(data.active?'En directo':'Último tick recibido');
-      }catch(e){value.textContent='—';hint.textContent=e.message;footer.textContent=''}
-    }));
-  }finally{homePending=false}
+let homePending=false, pulseSymbol='XAUUSD', pulseData=null;
+function sessionClocks(){
+  const now=new Date();
+  document.querySelectorAll('[data-clock]').forEach(el=>{try{el.textContent=new Intl.DateTimeFormat('es-ES',{timeZone:el.dataset.clock,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(now)}catch{el.textContent='--:--:--'}});
+  const zones={sydney:['Australia/Sydney',8,17],tokyo:['Asia/Tokyo',9,18],london:['Europe/London',8,17],newyork:['America/New_York',8,17]};
+  for(const [key,[zone,open,close]] of Object.entries(zones)){const el=document.querySelector('[data-session="'+key+'"]');if(!el)continue;const hour=Number(new Intl.DateTimeFormat('en-GB',{timeZone:zone,hour:'2-digit',hour12:false}).format(now));const active=hour>=open&&hour<close;el.textContent=active?'● ABIERTA':'CERRADA';el.classList.toggle('open',active)}
 }
+sessionClocks();setInterval(sessionClocks,1000);
+function drawPulse(data){
+  const canvas=$('marketPulse');if(!canvas)return;const box=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.max(1,Math.round(box.width*dpr));canvas.height=Math.max(1,Math.round(box.height*dpr));const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);const w=box.width,h=box.height;ctx.clearRect(0,0,w,h);
+  const bars=data?.bars?.slice(-80)||[];$('pulseEmpty').style.display=bars.length>1?'none':'grid';if(bars.length<2)return;
+  const vals=bars.map(x=>Number(x.c)),lo=Math.min(...vals),hi=Math.max(...vals),span=Math.max(hi-lo,1e-9),pad=18;
+  ctx.strokeStyle='#1d2b40';ctx.lineWidth=1;for(let i=1;i<5;i++){const y=(h/5)*i;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
+  ctx.strokeStyle=vals.at(-1)>=vals[0]?'#55dfb4':'#ff7897';ctx.lineWidth=2;ctx.beginPath();vals.forEach((v,i)=>{const x=pad+i*(w-pad*2)/(vals.length-1),y=pad+(hi-v)*(h-pad*2)/span;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();
+  const grad=ctx.createLinearGradient(0,0,0,h);grad.addColorStop(0,'rgba(215,184,91,.16)');grad.addColorStop(1,'rgba(215,184,91,0)');ctx.lineTo(w-pad,h-pad);ctx.lineTo(pad,h-pad);ctx.closePath();ctx.fillStyle=grad;ctx.fill();
+}
+async function homeMarket(ticker){
+  const target=document.querySelector('[data-market="'+ticker+'"]'),row=document.querySelector('[data-quote="'+ticker+'"]');
+  try{
+    const res=cloud?await cloud.market(ticker):await fetch('/api/market?tf=M5&symbol='+encodeURIComponent(ticker),{cache:'no-store',signal:AbortSignal.timeout(4500)});
+    const data=await res.json();if(!res.ok||data.symbol!==ticker||!data.bars?.length)throw Error(data.error||'Sin cotización válida.');
+    const digits=data.digits,spread=data.ask-data.bid,r=wilderRsi(data.bars,RSI_LENGTH).at(-1);
+    if(target){target.querySelector('b').textContent=data.bid.toFixed(digits);target.querySelector('p').textContent='Ask '+data.ask.toFixed(digits)+' · Spread '+spread.toFixed(digits)+(Number.isFinite(r)?' · RSI '+r.toFixed(1):'');target.querySelector('small').textContent=(data.active?'EN DIRECTO · ':'ÚLTIMO DATO · ')+timeText(data.tick_time,true)}
+    if(row){const cells=row.children;cells[1].textContent=data.bid.toFixed(digits);cells[2].textContent=data.ask.toFixed(digits)+' / '+spread.toFixed(digits);cells[3].textContent=data.active?'● LIVE':'ÚLTIMO';cells[3].classList.toggle('live',!!data.active)}
+    if(ticker===pulseSymbol){pulseData=data;drawPulse(data)}
+    return data;
+  }catch(e){if(target){target.querySelector('b').textContent='—';target.querySelector('p').textContent=e.message;target.querySelector('small').textContent='Sin datos reales'}if(row){row.children[1].textContent='—';row.children[2].textContent='—';row.children[3].textContent='Sin datos';row.children[3].classList.remove('live')}return null}
+}
+async function refreshHome(){
+  if(homePending||!$('home').classList.contains('active'))return;homePending=true;
+  try{const values=await Promise.all(['XAUUSD','NAS100ft.r'].map(homeMarket));const live=values.filter(Boolean);$('marketUpdated').textContent=live.length?('Actualizado '+new Date().toLocaleTimeString('es-ES')):'Sin feed de mercado'}finally{homePending=false}
+}
+document.querySelectorAll('[data-pulse]').forEach(btn=>btn.addEventListener('click',()=>{pulseSymbol=btn.dataset.pulse;document.querySelectorAll('[data-pulse]').forEach(x=>x.classList.toggle('active',x===btn));$('pulseTitle').textContent=(pulseSymbol==='XAUUSD'?'XAUUSD':'NASDAQ 100')+' · M5';homeMarket(pulseSymbol)}));
+addEventListener('resize',()=>{if(pulseData)drawPulse(pulseData)});
 if(!cloud)setInterval(refreshHome,2000);
 $('calc').onclick = () => {
   const fields = riskFields.map($);
@@ -790,3 +804,9 @@ if (location.hash === '#nasdaq') {
 }
 if(!cloud)setInterval(refresh,2000);
 else document.addEventListener('pf-sync',()=>{refreshHome();refresh();});
+
+const labRun=$('runBacktest');
+if(labRun)labRun.addEventListener('click',()=>{
+ const status=$('labStatus');status.textContent='Histórico requerido';
+ const box=document.querySelector('.lab-placeholder');box.innerHTML='<span>!</span><strong>No se ejecutó ningún backtest</strong><small>Conecta o importa histórico real para '+$('labSymbol').value+' antes de calcular resultados.</small>';
+});
