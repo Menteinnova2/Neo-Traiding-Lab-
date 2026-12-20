@@ -1,4 +1,4 @@
-"""Feed cripto de Neo Trading IA.
+"""Feed cripto de Neo Trading Lab.
 
 Fase 2: este módulo queda aislado del lector MT5. Usará endpoints públicos REST/WebSocket
 de Binance Futures sin API key. No importa MetaTrader5 ni ejecuta órdenes.

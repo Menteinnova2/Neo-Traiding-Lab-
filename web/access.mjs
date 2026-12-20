@@ -4,7 +4,7 @@ const $=id=>document.getElementById(id);
 const login=$('login'), modal=$('manager');
 const kinds={real:'Real',demo:'Demo',funded:'Fondeada'};
 const modes={
-  login:['Iniciar sesión','Entra con tu correo de PipsForever.','Entrar'],
+  login:['Iniciar sesión','Entra con tu correo de Neo Trading Lab.','Entrar'],
   signup:['Crear perfil','Solo para la dirección autorizada. Usa una clave propia de 12 caracteres o más.','Enviar código'],
   confirm:['Verificar correo','Escribe el código de confirmación que recibiste.','Confirmar y entrar'],
   recover:['Recuperar acceso','Si la cuenta existe, recibirás un código por correo.','Enviar código'],
@@ -112,7 +112,7 @@ function activate(a){
   if(!a)return manage();
   window.pfBridge=bridge(a,uid,()=>alias,manage);
   frame=document.createElement('iframe');
-  frame.title='PipsForever · '+a.label;
+  frame.title='Neo Trading Lab · '+a.label;
   frame.src='/lab#journal';
   $('workspace').append(frame);
 }

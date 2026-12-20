@@ -1,8 +1,8 @@
-PipsForever AI Trading Lab V1.4 · Windows
+Neo Trading Lab V1.4 · Windows
 
 1. Deja abierto el terminal MetaTrader 5 con tu sesión VantageMarkets-Live 6.
    Comprueba que XAUUSD y NAS100ft.r estén en Observación del mercado.
-2. Haz doble clic en Iniciar_PipsForever.bat desde esta carpeta.
+2. Haz doble clic en Iniciar_Neo_Trading_Lab.bat desde esta carpeta.
    El iniciador abre el navegador y muestra la dirección en su ventana.
    La dirección habitual es http://127.0.0.1:8765/
 3. Mantén abiertas las dos ventanas. En Ajustes puedes comprobar el último
@@ -14,7 +14,7 @@ que se abre automáticamente. Si no hay datos, consulta el mensaje del gráfico.
 Ejecuta MT5 y el iniciador con el mismo usuario y nivel de permisos.
 No hace falta activar el trading algorítmico ni introducir credenciales.
 
-PipsForever solo lee cotizaciones e historial. Un punto verde junto a cada
+Neo Trading Lab solo lee cotizaciones e historial. Un punto verde junto a cada
 temporalidad indica que hay velas válidas. El indicador MT5 EN DIRECTO
 requiere que el tiempo del tick avance. Un tick detenido puede indicar
 mercado cerrado o falta de actualizaciones. No se generan datos ficticios.

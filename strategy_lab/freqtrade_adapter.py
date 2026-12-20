@@ -1,6 +1,6 @@
 """Adaptador aislado para Freqtrade.
 
-Freqtrade es GPLv3. Neo Trading IA no copia ni incorpora su código fuente aquí.
+Freqtrade es GPLv3. Neo Trading Lab no copia ni incorpora su código fuente aquí.
 La integración futura se hará mediante un proceso/CLI separado y un contrato de datos propio.
 """
 import shutil

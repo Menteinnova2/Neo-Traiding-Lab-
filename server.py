@@ -1,4 +1,4 @@
-"""Servidor local de Neo Trading IA. Fuentes financieras de solo lectura."""
+"""Servidor local de Neo Trading Lab. Fuentes financieras de solo lectura."""
 import argparse
 import http.client
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -167,14 +167,14 @@ def start(open_browser=True):
         except OSError:
             if existing_instance(port):
                 url = f"http://{HOST}:{port}/"
-                print("Neo Trading IA ya está en marcha.", url, flush=True)
+                print("Neo Trading Lab ya está en marcha.", url, flush=True)
                 if open_browser:
                     webbrowser.open(url)
                 return
     if not server:
         raise SystemExit("No se pudo abrir un puerto local entre 8765 y 8775.")
     url = f"http://{HOST}:{port}/"
-    print(f"Neo Trading IA | CFD/MT5 solo lectura | {url}", flush=True)
+    print(f"Neo Trading Lab | CFD/MT5 solo lectura | {url}", flush=True)
     print("Mantén esta ventana abierta. Pulsa Ctrl+C para terminar.", flush=True)
     with server:
         server.feed = MarketFeed()
@@ -190,7 +190,7 @@ def start(open_browser=True):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Neo Trading IA")
+    parser = argparse.ArgumentParser(description="Neo Trading Lab")
     parser.add_argument("--no-browser", action="store_true", help="No abrir el navegador")
     start(not parser.parse_args().no_browser)
 

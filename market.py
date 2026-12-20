@@ -44,7 +44,7 @@ def running_terminal():
     reader = Path(os.environ.get("LOCALAPPDATA", "")) / "PipsForever" / "MT5Reader" / "terminal64.exe"
     paths = [p for p in paths if p != reader]
     if not paths:
-        raise FeedError("No veo MT5 en esta sesión de Windows. Abre Vantage y PipsForever con el mismo usuario.")
+        raise FeedError("No veo MT5 en esta sesión de Windows. Abre Vantage y Neo Trading Lab con el mismo usuario.")
     if len(paths) != 1 or paths[0].name.lower() != "terminal64.exe" or not paths[0].is_file():
         raise FeedError("No se puede identificar un único terminal. Mantén abierto solo el MT5 de Vantage.")
     return str(paths[0])
@@ -169,7 +169,7 @@ class MarketFeed:
         try:
             import MetaTrader5 as mt5
         except (ImportError, OSError):
-            self.publish_error("Falta el conector de MT5. Ejecuta Iniciar_PipsForever.bat.")
+            self.publish_error("Falta el conector de MT5. Ejecuta Iniciar_Neo_Trading_Lab.bat.")
             return
         while not self.stop.is_set():
             initialized = False

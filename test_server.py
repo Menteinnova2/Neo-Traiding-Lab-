@@ -131,7 +131,7 @@ class ReadOnlyTests(unittest.TestCase):
             self.assertEqual(self.request("/api/market?" + query)[0], 400)
 
     def test_private_files(self):
-        for path in ("/server.py", "/market.py", "/flow.py", "/journal.py", "/.venv/pyvenv.cfg", "/Iniciar_PipsForever.bat"):
+        for path in ("/server.py", "/market.py", "/flow.py", "/journal.py", "/.venv/pyvenv.cfg", "/Iniciar_PipsForever.bat", "/Iniciar_Neo_Trading_Lab.bat"):
             self.assertEqual(self.request(path)[0], 404)
 
     def test_only_local_read_requests(self):

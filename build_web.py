@@ -57,7 +57,7 @@ El chat, las preferencias y los análisis se conservan en este navegador. Las re
   Referrer-Policy: no-referrer
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
 """, encoding="utf-8")
-    (dest / "404.html").write_text('<a href="/">PipsForever</a>', encoding="utf-8")
+    (dest / "404.html").write_text('<a href="/">Neo Trading Lab</a>', encoding="utf-8")
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 # Neo Strategy Lab
 
-Laboratorio de investigación y backtesting de Neo Trading IA.
+Laboratorio de investigación y backtesting de Neo Trading Lab.
 
 ## Diseño
 - **Neo CFD Engine:** motor propio para XAUUSD/NAS100 y otros CFDs.

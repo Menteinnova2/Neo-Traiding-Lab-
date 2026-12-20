@@ -383,16 +383,16 @@ async function refresh() {
   pending = controller;
   const timer = setTimeout(() => controller.abort(), 4500);
   try {
-    if (location.protocol === 'file:') throw Error('Abre Iniciar_PipsForever.bat para conectar con el servidor local.');
+    if (location.protocol === 'file:') throw Error('Abre Iniciar_Neo_Trading_Lab.bat para conectar con el servidor local.');
     const url = '/api/market?tf=all' + (requested === GOLD ? '' : '&symbol=' + encodeURIComponent(requested));
     const response = cloud ? await cloud.market(requested) : await fetch(url, {cache:'no-store', signal:controller.signal});
     if (!response.headers.get('Content-Type')?.includes('application/json')) {
-      throw Error('El servidor no es el de PipsForever. Ejecuta Iniciar_PipsForever.bat.');
+      throw Error('El servidor no es el de Neo Trading Lab. Ejecuta Iniciar_Neo_Trading_Lab.bat.');
     }
     const data = await response.json();
     if (pending !== controller || symbol !== requested) return;
     if (requested === NASDAQ && response.status === 400) {
-      throw Error('Cierra la ventana del servidor V1.2 y vuelve a abrir Iniciar_PipsForever.bat para cargar Nasdaq 100.');
+      throw Error('Cierra la ventana del servidor V1.2 y vuelve a abrir Iniciar_Neo_Trading_Lab.bat para cargar Nasdaq 100.');
     }
     if (!response.ok) throw Error(data.error || 'MT5 no está disponible.');
     if (data.symbol !== requested || (!cloud && data.server !== 'VantageMarkets-Live 6') ||
@@ -408,7 +408,7 @@ async function refresh() {
     if (pending !== controller || symbol !== requested) return;
     market = null;
     errorText = e instanceof TypeError || e.name === 'AbortError' ?
-      'El servidor local no responde. Ejecuta Iniciar_PipsForever.bat y mantén la ventana abierta.' : e.message;
+      'El servidor local no responde. Ejecuta Iniciar_Neo_Trading_Lab.bat y mantén la ventana abierta.' : e.message;
   } finally {
     clearTimeout(timer);
     if (pending === controller) {
@@ -635,7 +635,7 @@ async function openTradingView(next, reload = false) {
     const response = await fetch(src, {method:'HEAD',cache:'no-store'});
     if (request !== tvRequest) return;
     if (response.status === 404) {
-      message.textContent = 'El servidor sigue usando la versión anterior. Reinicia Iniciar_PipsForever.bat y pulsa Recargar.';
+      message.textContent = 'El servidor sigue usando la versión anterior. Reinicia Iniciar_Neo_Trading_Lab.bat y pulsa Recargar.';
       return;
     }
     if (!response.ok) throw Error();
@@ -655,7 +655,7 @@ for (const btn of tvButtons) btn.onclick = () => {
   if (tvSymbol !== btn.dataset.tv) openTradingView(btn.dataset.tv);
 };
 $('tvReload').onclick = () => openTradingView(tvSymbol, true);
-const pageTitles = {home:'Dashboard CFDs',strategy:'Strategy Lab',crypto:'Criptomonedas',dashboard:'CFD Engine',journal:'Trading Journal',pro:'Neo Trading PRO', tradingview:'TradingView', history:'Historial de análisis',
+const pageTitles = {home:'Dashboard CFDs',strategy:'Strategy Lab',crypto:'Criptomonedas',dashboard:'CFD Engine',journal:'Trading Journal',pro:'Neo Trading Lab PRO', tradingview:'TradingView', history:'Historial de análisis',
   method:'Academia', settings:'Configuración'};
 const nav = document.querySelectorAll('[data-view]');
 const menu = $('siteMenu');

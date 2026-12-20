@@ -1,11 +1,15 @@
-# PipsForever AI Trading Lab V1.4
+# Neo Trading Lab · V1.4
+
+Laboratorio de trading de Menteinnova2: terminal local de solo lectura y espacio privado en la nube. El indicador externo conserva su nombre publicado en TradingView.
+
+**Actualización desde versiones anteriores:** copia tus archivos de datos solo siguiendo su ubicación original. El lanzador antiguo se conserva como acceso compatible; no se renombran las claves de almacenamiento ni las tablas existentes, y no necesitas volver a vincular cuentas por este cambio de marca.
 
 Panel local de XAUUSD y Nasdaq 100 para Windows x64. La fuente es la sesión ya abierta de VantageMarkets-Live 6 en MetaTrader 5.
 
 ## Inicio
 
 1. Abre un solo terminal MT5 con esa sesión. Muestra XAUUSD y NAS100ft.r en Observación del mercado. Cada instrumento funciona de manera independiente.
-2. Ejecuta `Iniciar_PipsForever.bat`. El navegador se abre automáticamente. Usa la dirección que aparece en la consola.
+2. Ejecuta `Iniciar_Neo_Trading_Lab.bat`. El navegador se abre automáticamente. Usa la dirección que aparece en la consola.
 3. En **Ajustes** comprueba la hora del último tick y el recuento por temporalidad. Abre **Panel** y elige el instrumento en la cabecera. Selecciona H4, H1, M15, M5 o M1.
 4. Mantén abierta la consola. Para detener el servidor pulsa Ctrl+C. El terminal se mantiene abierto.
 
@@ -41,7 +45,7 @@ La pestaña **TradingView** abre el gráfico avanzado de VANTAGE:XAUUSD o VANTAG
 
 La página del gráfico se sirve en /tradingview.html. Su política de contenido restringe el marco externo al gráfico de TradingView. No se pasan credenciales, cotizaciones ni registros de MT5. Las cotizaciones externas pueden ser orientativas o diferir de MT5. Ninguna lectura del widget entra en el análisis del panel ni sustituye una conexión fallida.
 
-## PipsForever PRO · V2.0 Advanced Edition
+## Neo Trading Lab PRO · V2.0 Advanced Edition
 
 Entra desde el menú lateral, la barra superior o [la sección PRO](http://127.0.0.1:8765/#pro) con el servidor en marcha. Si el puerto ha cambiado, usa el que muestre la consola y añade `/#pro`. El número V2.0 corresponde al indicador de BrayamPips. El panel de mercado conserva su propia versión.
 
@@ -52,10 +56,10 @@ Entra desde el menú lateral, la barra superior o [la sección PRO](http://127.0
 
 ## Entorno
 
-El proyecto utiliza CPython 3.12 x64, NumPy 2.3.5 y MetaTrader5 5.0.6231. El iniciador usa primero `.venv`. Si el intérprete deja de estar disponible, busca Python 3.12 instalado o el entorno compatible de Codex en Windows. Las dos distribuciones binarias incluidas en `.packages` se validan con los hashes de `requirements.txt` cuando es necesario reinstalarlas. Si faltan, se intenta la descarga con pip.
+El proyecto utiliza CPython 3.12 x64, NumPy 2.3.5 y MetaTrader5 5.0.6231. El iniciador usa primero `.venv`. Si el intérprete deja de estar disponible, busca Python 3.12 instalado o el entorno compatible de Codex en Windows. Las distribuciones binarias, si están disponibles en `.packages`, se validan con los hashes de `requirements.txt` cuando es necesario reinstalarlas. Si faltan, se intenta la descarga con pip.
 
-- `Iniciar_PipsForever.bat --check` comprueba las versiones y dependencias sin abrir el servidor.
-- `Iniciar_PipsForever.bat --no-browser` inicia el servidor sin abrir pestañas.
+- `Iniciar_Neo_Trading_Lab.bat --check` comprueba las versiones y dependencias sin abrir el servidor.
+- `Iniciar_Neo_Trading_Lab.bat --no-browser` inicia el servidor sin abrir pestañas.
 - `.venv\Scripts\python.exe -m unittest -v test_server test_journal test_performance` ejecuta las pruebas locales sin iniciar una sesión en MT5.
 - `node --test test_pro.mjs test_journal.mjs test_calendar.mjs` ejecuta las pruebas opcionales de PRO, del diario y del calendario. La aplicación funciona sin Node.js.
 
@@ -85,7 +89,7 @@ El lector solicita ticks de MT5 por bloques de dos horas, hasta 48 horas de relo
 
 El servicio solo escucha en 127.0.0.1 y expone una lista limitada de recursos. Las rutas de lectura son `/api/health`, `/api/market?tf=all` y `/api/market?tf=M5` (o cualquier otra temporalidad admitida). Esas rutas aceptan el parámetro opcional de instrumento, por ejemplo `/api/market?symbol=NAS100ft.r&tf=all`. Por defecto se usa XAUUSD. No hay rutas de escritura. El estado HTTP 503 en mercado indica que no hay datos disponibles. La página puede abrirse igualmente.
 
-Si no aparece el terminal, usa la misma sesión de Windows y el mismo nivel de permisos en MT5 y PipsForever. Si aparece un error IPC, comprueba que no haya otro terminal abierto y que Vantage esté conectado. Si falta historial, comprueba el símbolo en Observación del mercado y abre el gráfico correspondiente en MT5. La aplicación vuelve a intentarlo automáticamente.
+Si no aparece el terminal, usa la misma sesión de Windows y el mismo nivel de permisos en MT5 y Neo Trading Lab. Si aparece un error IPC, comprueba que no haya otro terminal abierto y que Vantage esté conectado. Si falta historial, comprueba el símbolo en Observación del mercado y abre el gráfico correspondiente en MT5. La aplicación vuelve a intentarlo automáticamente.
 
 ## Referencias educativas originales
 

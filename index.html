@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#050710">
-<meta name="description" content="Neo Trading IA AI Trading Lab — Trading Journal multicuenta y análisis con TradingView">
+<meta name="description" content="Neo Trading Lab — Trading Journal multicuenta y análisis con TradingView">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="style.css">
@@ -13,11 +13,11 @@
 <script defer src="app.js"></script>
 <script type="module" src="pro.js"></script>
 <script type="module" src="journal.js"></script>
-<title>Neo Trading IA · AI Trading Lab</title></head>
+<title>Neo Trading Lab</title></head>
 <body>
 <div id="auth" class="auth hidden">
 <div class="authbox">
-<div class="eyebrow">NEO TRADING · PERFIL LOCAL</div>
+<div class="eyebrow">NEO TRADING LAB · PERFIL LOCAL</div>
 
 <h2>Tu alias</h2>
 <p>Solo se guarda en este navegador. No introduzcas tu contraseña de MT5.</p>
@@ -27,17 +27,17 @@
 <button class="primary" id="enter">Volver al panel</button></div></div>
 <div class="shell">
 <dialog id="siteMenu" aria-label="Menú lateral">
-  <div class="panelhead"><div class="brand"><div class="logo">P</div><div><b>NEO TRADING</b><small>IA TRADING TERMINAL</small></div></div>
+  <div class="panelhead"><div class="brand"><div class="logo" aria-hidden="true">N</div><div><b>NEO TRADING LAB</b><small>MARKET INTELLIGENCE</small></div></div>
   <button class="menu-icon" id="closeMenu" aria-label="Cerrar menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
   <nav aria-label="Secciones de la aplicación"></nav>
 </dialog>
 <header class="top">
   <button class="menu-icon" id="openMenu" aria-label="Abrir menú lateral" aria-controls="siteMenu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h12"/></svg></button>
-  <div class="brand"><div class="logo">P</div><div><b>NEO TRADING</b><small>IA TRADING TERMINAL</small></div></div>
+  <div class="brand"><div class="logo" aria-hidden="true">N</div><div><b>NEO TRADING LAB</b><small>MARKET INTELLIGENCE</small></div></div>
   <nav class="nav" aria-label="Principal">
     <button class="active" data-view="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="10" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="3" y="17" width="7" height="4" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/></svg>Dashboard</button>
     <button data-view="strategy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9m5 10V5m5 14v-7m5 7V3M2 19h20"/></svg>Strategy Lab</button><button data-view="crypto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7a4 4 0 0 1 0 8H7zm0 8h8a4 4 0 0 1 0 8H7zM11 1v20m4-20v3m0 16v3"/></svg>Criptomonedas</button><button data-view="tradingview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v16h18M6 14l5-5 4 3 6-7m-6 0h6v6"/></svg>TradingView</button>
-    <button data-view="pro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v8m8-15v11m8-14v9M2 9l5-5 5 2 9-5"/><rect x="2" y="14" width="4" height="4" rx=".7"/><rect x="10" y="9" width="4" height="5" rx=".7"/><rect x="18" y="5" width="4" height="4" rx=".7"/></svg>Neo Trading IA PRO</button>
+    <button data-view="pro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v8m8-15v11m8-14v9M2 9l5-5 5 2 9-5"/><rect x="2" y="14" width="4" height="4" rx=".7"/><rect x="10" y="9" width="4" height="5" rx=".7"/><rect x="18" y="5" width="4" height="4" rx=".7"/></svg>Neo Trading Lab PRO</button>
     <button data-view="journal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h15v18H5zM3 7h4M3 12h4M3 17h4M10 8h6M10 12h6M10 16h4"/></svg>Trading Journal</button>
   </nav>
   <div class="topright">
@@ -51,7 +51,7 @@
 <main class="main">
 <h1 id="pageTitle" class="sr-only">Panel de mercado</h1>
 <section id="home" class="full active neo-desk">
-  <div class="desk-heading"><div><span class="eyebrow">NEO TRADING IA · CFD DESK</span><h2>Dashboard institucional</h2><p>Mercado, sesiones y cuentas conectadas en una sola vista.</p></div><div class="desk-live"><i></i><span id="marketUpdated">Esperando mercado</span></div></div>
+  <div class="desk-heading"><div><span class="eyebrow">NEO TRADING LAB · CFD DESK</span><h2>Dashboard institucional</h2><p>Mercado, sesiones y cuentas conectadas en una sola vista.</p></div><div class="desk-live"><i></i><span id="marketUpdated">Esperando mercado</span></div></div>
   <div class="session-strip" aria-label="Sesiones mundiales">
     <div><span>SYDNEY</span><b data-clock="Australia/Sydney">--:--:--</b><small data-session="sydney">Sesión</small></div>
     <div><span>TOKIO</span><b data-clock="Asia/Tokyo">--:--:--</b><small data-session="tokyo">Sesión</small></div>
@@ -70,7 +70,7 @@
   </div>
   <div class="desk-bottom">
     <section class="terminal-panel"><div class="panel-head"><div><span>LIVE MARKET</span><h3>Cotizaciones</h3></div><span class="muted">MT5 · solo lectura</span></div><div class="quote-terminal"><div><b>Activo</b><b>Bid</b><b>Ask / Spread</b><b>Estado</b></div><div data-quote="XAUUSD"><strong>XAUUSD</strong><span>—</span><span>—</span><em>Sin datos</em></div><div data-quote="NAS100ft.r"><strong>NAS100</strong><span>—</span><span>—</span><em>Sin datos</em></div></div></section>
-    <section class="terminal-panel"><div class="panel-head"><div><span>NEWS WIRE</span><h3>Noticias relevantes</h3></div><span class="muted">Mercados</span></div><div id="marketNews" class="news-list"><p class="muted">Esperando una fuente de noticias verificable. Neo Trading IA no inventará titulares.</p></div></section>
+    <section class="terminal-panel"><div class="panel-head"><div><span>NEWS WIRE</span><h3>Noticias relevantes</h3></div><span class="muted">Mercados</span></div><div id="marketNews" class="news-list"><p class="muted">Esperando una fuente de noticias verificable. Neo Trading Lab no inventará titulares.</p></div></section>
   </div>
 </section>
 <section id="strategy" class="full strategy-lab">
@@ -190,7 +190,7 @@
   <button class="secondary wide" id="saveAnalysis" disabled>Guardar análisis</button>
 </section>
 <section id="chatPanel" class="panel tool-panel hidden">
-  <div class="panelhead"><h2>✧ Copiloto Neo Trading IA</h2><span class="status">Motor local</span></div>
+  <div class="panelhead"><h2>✧ Copiloto Neo Trading Lab</h2><span class="status">Motor local</span></div>
   <div class="notice">Usa reglas locales y velas de MT5. No envía órdenes.</div>
   <div class="chatlog" id="chatlog" role="log" aria-label="Conversación"></div>
   <form class="composer" id="chatForm"><input id="chatInput" autocomplete="off" aria-label="Pregunta al copiloto" placeholder="Analiza M5…" required>
@@ -211,12 +211,12 @@
 </section>
 </div>
 </section>
-<section id="pro" class="full" aria-label="Neo Trading IA PRO">
-  <nav id="proNav" aria-label="Neo Trading IA PRO"></nav>
+<section id="pro" class="full" aria-label="Neo Trading Lab PRO">
+  <nav id="proNav" aria-label="Neo Trading Lab PRO"></nav>
   <div id="proBody"></div>
   <footer class="pf-disclaimer">
-    <p>Uso educativo y analítico. El Order Flow y el Cumulative Delta son estimaciones. El PF Score mide confluencias técnicas y no expresa probabilidades de éxito. Los Order Blocks no demuestran la existencia de órdenes institucionales. Ninguna herramienta garantiza rentabilidad.</p>
-    <span>© 2026 Neo Trading IA AI Trading Lab — BrayamPips.</span>
+    <p>Uso educativo y analítico. El Order Flow y el Cumulative Delta son estimaciones. El Neo Score mide confluencias técnicas y no expresa probabilidades de éxito. Los Order Blocks no demuestran la existencia de órdenes institucionales. Ninguna herramienta garantiza rentabilidad.</p>
+    <span>© 2026 Neo Trading Lab — BrayamPips.</span>
   </footer>
 </section>
 <section id="tradingview" class="full">
@@ -229,8 +229,8 @@
     <button class="secondary" id="tvReload">Recargar</button>
   </div>
   <div id="tvChart"><p id="tvMessage" role="status"></p></div>
-  <section class="tv-intelligence panel" aria-label="Neo Trading IA Market Intelligence">
-    <div class="panelhead"><div><h2>Neo Trading IA Market Intelligence</h2><p class="muted">Dirección → Ubicación → Reacción → Confirmación</p></div><span class="tag">Solo lectura</span></div>
+  <section class="tv-intelligence panel" aria-label="Neo Trading Lab Market Intelligence">
+    <div class="panelhead"><div><h2>Neo Trading Lab Market Intelligence</h2><p class="muted">Dirección → Ubicación → Reacción → Confirmación</p></div><span class="tag">Solo lectura</span></div>
     <div class="tv-intel-grid">
       <article><span>H4</span><b id="tvH4">Sin datos</b></article>
       <article><span>H1</span><b id="tvH1">Sin datos</b></article>
@@ -285,7 +285,7 @@
 <section id="settings" class="full">
 <div class="panel guide">
 <h2>Ajustes · <span id="who">Perfil local</span></h2>
-<p>Neo Trading IA AI Trading Lab · V1.4 privada · <span id="sideSymbol">XAUUSD</span></p>
+<p>Neo Trading Lab · V1.4 privada · <span id="sideSymbol">XAUUSD</span></p>
 <h3>MetaTrader 5 · Solo lectura</h3>
 
 <p id="connectionDetail">Buscando la sesión de Vantage.</p>

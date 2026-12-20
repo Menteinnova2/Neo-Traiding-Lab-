@@ -1,4 +1,4 @@
--- Ejecutar una vez en un proyecto Supabase NUEVO, exclusivo de PipsForever.
+-- Ejecutar una vez en un proyecto Supabase NUEVO, exclusivo de Neo Trading Lab.
 -- Registro bloqueado hasta insertar el correo permitido desde SQL Editor.
 begin;
 create schema pf_private;

@@ -219,7 +219,7 @@ async function request(path){
   if(cloud)return cloud.journal(path);
   const res=await fetch('/api/journal'+path,{cache:'no-store',signal:AbortSignal.timeout(15500)});
   const data=await res.json();
-  if(!res.ok) throw Error(res.status===404?'Reinicia el servidor de PipsForever para cargar la V1.4.':data.error);
+  if(!res.ok) throw Error(res.status===404?'Reinicia el servidor de Neo Trading Lab para cargar la V1.4.':data.error);
   return data;
 }
 async function sync(force=false){

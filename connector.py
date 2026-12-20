@@ -202,7 +202,7 @@ def pair(mt5):
     check_process()
     c = dict(url=input("URL Supabase: ").strip().rstrip("/"), public=input("Clave publishable: ").strip())
     session = api(c, "/auth/v1/token?grant_type=password",
-                  dict(email=input("Correo de PipsForever: ").strip(), password=getpass.getpass("Clave web: ")))
+                  dict(email=input("Correo de Neo Trading Lab: ").strip(), password=getpass.getpass("Clave web: ")))
     token = session["access_token"]
     try:
         accounts = api(c, "/rest/v1/pf_accounts?source=eq.mt5&linked=eq.false&select=id,label,kind,currency,digits",

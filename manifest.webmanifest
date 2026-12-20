@@ -1,6 +1,6 @@
 {
-  "name": "Neo Trading IA",
-  "short_name": "Neo Trading IA",
+  "name": "Neo Trading Lab",
+  "short_name": "Neo Lab",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

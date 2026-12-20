@@ -68,7 +68,7 @@ function home() {
   return `<section class="pf-hero">
     <div class="pf-intro">
       <div class="pf-eyebrow"><i></i> Advanced Market Intelligence — V2.0</div>
-      <h2>PIPSFOREVER <span>PRO</span></h2>
+      <h2>NEO TRADING LAB <span>PRO</span></h2>
       <div class="pf-tagline">Less Noise. <strong>More Intelligence.</strong></div>
       <p>Indicador avanzado de análisis técnico que integra tendencias multitemporales, estructura del mercado, desequilibrios, volumen estimado y confluencias técnicas dentro de una única herramienta para TradingView.</p>
       <div class="pf-actions">${getButton()}${pageBtn('guide',icon('guide')+'Cómo utilizar el indicador','secondary pf-how')}
@@ -91,8 +91,8 @@ function indicatorPanel(s) {
   const net=(name,value)=>row(name,delta(value),value>=0?'pf-tone-0':'pf-tone-1');
   return `<div class="pf-replica pf-box">
     <div class="pf-replica-chart">${heroChart(s.index)}</div>
-    <table aria-label="Réplica educativa del panel de PipsForever PRO"><tbody>
-      ${group('PipsForever PRO','V2.0 ADV')}
+    <table aria-label="Réplica educativa del panel de Neo Trading Lab PRO"><tbody>
+      ${group('Neo Trading Lab PRO','V2.0 ADV')}
       ${row('Activo',s.asset)}${row('Sesión',s.session,'pf-tone-2')}
       ${group('Trend Engine','EMA 9/21')}
       ${frames.map((t,i)=>row(t,bias[s.trends[i]].toUpperCase(),'pf-tone-'+s.trends[i])).join('')}
@@ -102,7 +102,7 @@ function indicatorPanel(s) {
       ${group('Market Structure','SMC')}
       ${row('Última ruptura',s.structure)}${row('Último barrido',s.sweep)}
       ${row('Precio vs. VWAP',s.vwap,'pf-violet')}${row('FVG · calidad',s.fvg)}${row('OB · calidad',s.block)}
-      ${group('PF Score','0 a 100')}
+      ${group('Neo Score','0 a 100')}
       ${row('LONG',s.long,'pf-tone-0')}${row('SHORT',s.short,'pf-tone-1')}${row('Sesgo',s.label,'pf-tone-'+s.index)}
     </tbody></table>
   </div>`;
@@ -135,7 +135,7 @@ function updateScenario() {
     </article>
     <article class="pf-box pf-scores">
       ${metricTitle('score','Confluencia · 0 a 100')}
-      ${[s.long,s.short].map((n,i)=>`<div class="pf-tone-${i}">${pair(i?'PF Score SHORT':'PF Score LONG',n)}<div class="pf-meter"><i style="width:${n}%"></i></div></div>`).join('')}
+      ${[s.long,s.short].map((n,i)=>`<div class="pf-tone-${i}">${pair(i?'Neo Score SHORT':'Neo Score LONG',n)}<div class="pf-meter"><i style="width:${n}%"></i></div></div>`).join('')}
       ${pair('Sesgo del mercado',icon(dir(s.index))+s.label,'pf-bias pf-tone-'+s.index)}
     </article>
     </div>`;
@@ -176,7 +176,7 @@ function method() {
   const {phase,bear}=state;
   const [tf,title,kind,desc]=phases[phase];
   const sample=examples[Number(bear)];
-  return header('H4 → M15 → M1','Metodología PipsForever','De la estructura general al detalle. Cambia de escenario y recorre las cuatro fases.')+
+  return header('H4 → M15 → M1','Metodología Neo Trading Lab','De la estructura general al detalle. Cambia de escenario y recorre las cuatro fases.')+
     `<div class="pf-phases" role="group" aria-label="Fases del método">${phases.map(([period,name],i)=>`<button data-phase="${i}" aria-pressed="${i===phase}"><span>0${i+1} · ${period}</span>${name}${i<3?icon('arrow'):''}</button>`).join('')}</div>
     <div class="pf-box pf-method">
       <div class="pf-chart"><span class="pf-demo">Ejemplo educativo · ${tf}</span>${candleLesson(kind,bear,2,'FASE '+(phase+1)+' / 4')}</div>
@@ -210,7 +210,7 @@ function progress(save=false){
   if(save && !persist('checklist',state.checks.map(Number).join(''))) root.querySelector('#pfLocalStatus').textContent='El navegador solo permite conservar el progreso en esta sesión.';
 }
 function access() {
-  return header('Centro de acceso','PipsForever PRO · Advanced Edition','Consulta la versión, la configuración inicial y el acceso a la publicación en TradingView.')+
+  return header('Centro de acceso','Neo Trading Lab PRO · Advanced Edition','Consulta la versión, la configuración inicial y el acceso a la publicación en TradingView.')+
     `<div class="pf-access">
       <article class="pf-box pf-release">
         <span class="pf-icon">${icon('gap')}</span>
@@ -230,7 +230,7 @@ function access() {
         <ol><li>Abre el enlace de la publicación privada <b>PIPSFOREVER PRO v2.0 — Advanced</b>. El perfil de TradingView es Brayam596 y el desarrollador es BrayamPips.</li>
         <li>Inicia sesión en TradingView si te lo solicita. Pulsa <b>Utilizar en el gráfico</b> en la publicación.</li>
         <li>Para recuperarlo después, pulsa <b>Añadir a favoritos</b> y búscalo en Indicadores → Favoritos.</li>
-        <li>Comprueba que el gráfico de TradingView muestre <b>PF PRO V2</b>. La vista integrada de PipsForever es independiente de tu cuenta personal.</li></ol>
+        <li>Comprueba que el gráfico de TradingView muestre <b>PF PRO V2</b>. La vista integrada de Neo Trading Lab es independiente de tu cuenta personal.</li></ol>
         <details open><summary>Configuración inicial sugerida</summary>
         <p>Empieza con el panel de tendencias y las EMA 9 y 21. Revisa H4, identifica zonas en M15 y estudia la estructura en M1. Añade VWAP y volumen por separado. Conserva los filtros predeterminados hasta entender cómo cambia cada lectura.</p></details>
         <details><summary>Actualizaciones · V2.0</summary>

@@ -388,7 +388,7 @@ body:has(#tradingview.active) .external{display:inline-block;color:var(--cyan);b
 .link-button{all:unset;color:var(--cyan);cursor:pointer;font-size:12px}
 @media(max-width:900px){.market-hero,.market-columns{grid-template-columns:1fr}.market-board{align-self:auto}.market-intro{padding:18px 4px}.quote-row{grid-template-columns:75px 1fr auto}.quote-row em{display:none}}
 \n.quote-row em.up{color:#55dfb4}.quote-row em.down{color:#ff7897}\n
-/* Neo Trading IA · institutional dashboard */
+/* Neo Trading Lab · institutional dashboard */
 .neo-desk{max-width:1540px;margin:0 auto;padding:24px 16px 40px}
 .desk-heading,.panel-head{display:flex;align-items:center;justify-content:space-between;gap:14px}.desk-heading h2{font-size:28px;margin:5px 0}.desk-heading p{margin:0;color:var(--muted)}
 .desk-live{display:flex;align-items:center;gap:8px;font:12px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted)}.desk-live i{width:7px;height:7px;border-radius:50%;background:#d7b85b;box-shadow:0 0 12px #d7b85b}

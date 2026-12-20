@@ -52,7 +52,7 @@ export const topics = [
   ['vwap','Precio ponderado','VWAP','Cada precio típico se pondera por el volumen de su vela. La línea se recalcula acumulando desde el inicio de sesión.'],
   ['delta','Delta y Cumulative Delta','Δ / CVD','Delta es la diferencia entre volumen comprador y vendedor estimados. El CVD diario acumula las diferencias desde el inicio del día.'],
   ['rvol','Volumen relativo','RVOL','Compara el volumen de una vela con la media de las velas anteriores. Un valor de 1× coincide con la referencia.'],
-  ['score','Confluencias técnicas','PF Score','LONG y SHORT valoran por separado la coincidencia entre criterios. Ninguno representa una probabilidad de ganar.']
+  ['score','Confluencias técnicas','Neo Score','LONG y SHORT valoran por separado la coincidencia entre criterios. Ninguno representa una probabilidad de ganar.']
 ];
 
 export const phases = [
