@@ -101,7 +101,7 @@ class MarketFeed:
     def publish(self, symbol, payload):
         if "error" in payload:
             self.clocks.pop(symbol, None)
-            if symbol == NASDAQ:
+            if symbol == NASDAQ or "NAS" in symbol.upper() or "USTEC" in symbol.upper() or "US100" in symbol.upper():
                 self.flow = NasdaqFlow()
         with self.lock:
             self.published[symbol] = (time.monotonic(), payload)
@@ -128,7 +128,7 @@ class MarketFeed:
             except FeedError as exc:
                 errors[frame] = str(exc)
         extra = {}
-        if symbol == NASDAQ:
+        if symbol == NASDAQ or "NAS" in symbol.upper() or "USTEC" in symbol.upper() or "US100" in symbol.upper():
             try:
                 extra["flow"] = self.flow.update(mt5, int(tick.time_msc), int(spec.digits), frames, FRAMES)
             except TickError as exc:
@@ -143,7 +143,8 @@ class MarketFeed:
             changed, moving = now, True
         self.clocks[symbol] = tick.time_msc, changed, moving
         unchanged = int(now - changed)
-        return dict(symbol=symbol, server=SERVER, digits=int(spec.digits),
+        account = mt5.account_info()
+        return dict(symbol=symbol, server=str(account.server) if account else "", digits=int(spec.digits),
                     bid=float(tick.bid), ask=float(tick.ask), tick_time=int(tick.time),
                     tick_msc=int(tick.time_msc), unchanged=unchanged,
                     active=moving and unchanged < 60, frames=frames, errors=errors, **extra)
